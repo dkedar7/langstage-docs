@@ -178,7 +178,10 @@ langstage-cli --verify -a my_agent.py:graph || { echo "agent broken" >&2; exit 1
   text prints before its own tool calls, and tool results never run into an open
   line of text.
 - **Approvals** list every argument of the action as `name=value`, with control
-  characters escaped so a tool argument can't fake prompt text. See
+  characters escaped so a tool argument can't fake prompt text. A `description` you
+  set in `HumanInTheLoopMiddleware(interrupt_on=...)` shows in full under the tool
+  name, line breaks kept (since 0.6.62); the middleware's default one, which only
+  repeats the arguments, is left out. See
   [Human-in-the-loop](../guides/human-in-the-loop.md).
 - **Graphs without `messages`.** A graph whose state has no `messages` channel
   (say `{"query", "answer"}`) still runs: the CLI prints its final state as JSON,
