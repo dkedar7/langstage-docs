@@ -208,7 +208,8 @@ A source carries what a reference list prints, and a private note that it doesn'
   the page and a check of its labels: cut off, too small, overlapping or crossed by a line. A
   figure can be redrawn five times in a turn.
 - **Sources are not cut to make a page fit.** Deleting the reference list, or a block that
-  cites a source, waits for your approval in every approval mode.
+  cites a source, waits for your approval in every approval mode. So does an edit that
+  drops one of a block's sources or empties a block that has them (since 0.12.8).
 - **Web search is part of the default install.** When it is missing, `langstage-codraft check`
   says so and the agent is told not to guess URLs.
 - **Length targets are measured.** `get_document`, `read_blocks` and `propose_edit` report word
