@@ -19,11 +19,14 @@ two takes per sweep at most.
    `memory show --history`. Real model.
 3. **Gallery: VS Code.** Editing a repository from the panel, with an approval. Real
    model.
-4. **Recipes, second batch.** Add answers as questions come up: a custom system
-   prompt per stage, a workspace folder for file tools, tracing with LangSmith.
+4. **Recipes, third batch.** Add answers as questions come up, for example reading
+   `[configurable]` values in your agent, or a per-user workspace on the web app.
 
 ## Done
 
+- **Recipes, second batch** (`docs/guides/recipes.md`): standing instructions with
+  `system_prompt` (and how Hermes and Documents add theirs), file tools rooted at
+  `workspace_root()`, and LangSmith tracing through its standard env vars.
 - **Test your agent in CI** (`docs/guides/test-in-ci.md`, under Guides): a keyless
   GitHub Actions job (`check --json`, `--verify`, the exit-`2` approval gate, pytest
   with `verify()`) around a scripted model. Linked from Installation and Exit codes.
