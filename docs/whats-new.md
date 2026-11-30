@@ -13,6 +13,10 @@ stage aren't listed; every package's full changelog is in its repository.
 - **Gallery:** [fix a failing notebook cell](gallery/notebook-fix.md) in JupyterLab.
   The agent traces a TypeError to how the data was loaded, fixes that cell once you
   approve, and reruns the notebook. Recorded on a real model.
+- **JupyterLab 0.6.60, VS Code 0.5.49, Terminal 0.6.63:** agents on OpenAI-compatible
+  models (OpenAI, OpenRouter, vLLM, Ollama) no longer fail with "Event loop is closed"
+  on every other turn, or after **Approve** in JupyterLab.
+  [Troubleshooting](getting-started/troubleshooting.md#the-second-turn-fails-with-event-loop-is-closed)
 
 ### Week of November 23
 

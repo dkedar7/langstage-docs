@@ -91,6 +91,21 @@ to a missing one, gives the provider's own `401` / authentication error.
 The static `langstage check` (without `--live`) needs no key, so it passes either way.
 Add `--live` to prove a real turn works.
 
+## The second turn fails with "Event loop is closed"
+
+The first reply works, and the next turn ends with
+`RuntimeError: Event loop is closed`. In JupyterLab, the turn that resumes after
+**Approve** fails the same way. This happened with models reached through the OpenAI
+API, such as OpenAI, OpenRouter, vLLM or Ollama, in JupyterLab, VS Code and the
+terminal's interactive chat. Upgrade the stage you use:
+
+<!-- snippet: skip -->
+```bash
+pip install -U "langstage-jupyter>=0.6.60"    # JupyterLab
+pip install -U "langstage-vscode>=0.5.49"     # VS Code
+pip install -U "langstage-cli>=0.6.63"        # terminal
+```
+
 ## The port is already in use
 
 The web app and the AG-UI server listen on a port (8050 for the web app), and only
