@@ -13,17 +13,20 @@ two takes per sweep at most.
 
 ## Next
 
-1. **Gallery: JupyterLab.** An analysis notebook in which a cell fails. The agent reads
-   the traceback with `read_cell_outputs` and proposes the fix. Real model.
-2. **Gallery: Hermes.** Memory and skills across two sessions, then
+1. **Gallery: Hermes.** Memory and skills across two sessions, then
    `memory show --history`. Real model.
-3. **Gallery: VS Code.** Editing a repository from the panel, with an approval. Real
+2. **Gallery: VS Code.** Editing a repository from the panel, with an approval. Real
    model.
-4. **Recipes, third batch.** Add answers as questions come up, for example reading
+3. **Recipes, third batch.** Add answers as questions come up, for example reading
    `[configurable]` values in your agent, or a per-user workspace on the web app.
 
 ## Done
 
+- **Gallery: JupyterLab** (`docs/gallery/notebook-fix.md`): a failing cell traced to
+  how the CSV was loaded, the fix approved in the sidebar, and the notebook rerun.
+  Linked from the JupyterLab page and "Which stage should I use?". Recording it found
+  langstage-jupyter #215 (every turn after the first failed on OpenAI-compatible
+  models), fixed in 0.6.60 before the take.
 - **Recipes, second batch** (`docs/guides/recipes.md`): standing instructions with
   `system_prompt` (and how Hermes and Documents add theirs), file tools rooted at
   `workspace_root()`, and LangSmith tracing through its standard env vars.

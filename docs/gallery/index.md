@@ -46,6 +46,15 @@ on the model are shortened; each page says by how much.
     A co-author agent drafts a quarterly update from the numbers, then fixes the
     figure finance corrected, and a checkpoint shows what changed.
 
+-   [![A JupyterLab notebook with a fixed return-rate table, next to the agent's explanation in the sidebar](../assets/gallery/notebook-fix.png)](notebook-fix.md)
+
+    **[Fix a failing notebook cell](notebook-fix.md)**
+
+    JupyterLab · notebook tools · approval
+
+    A notebook co-pilot traces a TypeError to how the data was loaded, fixes that
+    cell once you approve, and reruns the notebook.
+
 </div>
 
 ## What they have in common
@@ -55,12 +64,12 @@ on the model are shortened; each page says by how much.
   stage at it with `--agent agent.py:graph`.
 - **A human where it matters.** Refunds over $100 and production config changes pause
   with LangGraph's `interrupt()`. LangStage shows the request and the decisions it
-  allows in whichever stage you're using: the web app's dialog or Board, or the
-  terminal's approval menu. See [Human-in-the-loop](../guides/human-in-the-loop.md).
+  allows in whichever stage you're using: the web app's dialog or Board, the
+  terminal's approval menu, or the JupyterLab sidebar. See [Human-in-the-loop](../guides/human-in-the-loop.md).
   In Codraft every change the agent makes to the document is a suggestion you accept.
 - **Real files.** The agents read and write a workspace you can open: tickets and
   replies, a CSV and its charts, logs and an incident note, the numbers behind a
-  board update.
+  board update, a notebook and the CSV it loads.
 
 The source for every example, and the scripts that recorded them, are in the docs
 repository under
