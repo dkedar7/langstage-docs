@@ -18,6 +18,17 @@
     "speedup": "none",
     "waits": "idle gaps capped at 2.5s, spinner at 1.2s"
   },
+  "notebook-fix": {
+    "approvals": 1,
+    "model": "Claude Sonnet 5",
+    "packages": {
+      "langstage-core": "1.0.70",
+      "langstage-jupyter": "0.6.60"
+    },
+    "pandas": "3.1.1",
+    "recorded": "2026-11-30",
+    "speedup": "3x while waiting on the model"
+  },
   "sales-analyst": {
     "model": "Claude Sonnet 5",
     "packages": {

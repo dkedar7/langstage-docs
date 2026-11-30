@@ -8,6 +8,12 @@ stage aren't listed; every package's full changelog is in its repository.
 
 ## November 2026
 
+### Week of November 30
+
+- **Gallery:** [fix a failing notebook cell](gallery/notebook-fix.md) in JupyterLab.
+  The agent traces a TypeError to how the data was loaded, fixes that cell once you
+  approve, and reruns the notebook. Recorded on a real model.
+
 ### Week of November 23
 
 - **Documents 0.12.7:** exports are named after the title in any language,

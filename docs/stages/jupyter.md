@@ -161,6 +161,10 @@ agent = create_deep_agent(
 langstage-jupyter -a my_agent.py:agent
 ```
 
+For a complete agent built this way, see the Gallery's
+[notebook fix](../gallery/notebook-fix.md): it traces a failing cell to how the data
+was loaded, fixes that cell once you approve, and reruns the notebook.
+
 ## In the sidebar
 
 - **Context-aware.** Each message carries the focused notebook or file, the current
