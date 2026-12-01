@@ -48,5 +48,15 @@
     },
     "recorded": "2026-10-11",
     "speedup": "3x while waiting on the model"
+  },
+  "weekly-summary": {
+    "model": "Claude Sonnet 5",
+    "packages": {
+      "langstage-core": "1.0.70",
+      "langstage-hermes": "0.5.16"
+    },
+    "recorded": "2026-12-01",
+    "speedup": "none",
+    "waits": "idle gaps capped at 2.5s, spinner at 1.2s"
   }
 }

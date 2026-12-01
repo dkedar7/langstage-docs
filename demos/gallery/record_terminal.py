@@ -47,7 +47,7 @@ class Cast:
         from importlib import metadata
 
         versions = {}
-        for name in ("langstage-cli", "langstage-core"):
+        for name in ("langstage-cli", "langstage-hermes", "langstage-core"):
             try:
                 versions[name] = metadata.version(name)
             except metadata.PackageNotFoundError:
@@ -62,9 +62,20 @@ class Cast:
 
 
 def type_slowly(child: pexpect.spawn, text: str) -> None:
+    """Type like a person, and record each echo when it happens.
+
+    pexpect only reads (and so only logs to the cast) inside ``expect``, so without
+    the read below every echo was stamped at the next ``expect`` and a typed line
+    appeared all at once in the video.
+    """
+    child.delaybeforesend = None  # pexpect's default adds 50 ms to every key
     for ch in text:
         child.send(ch)
         time.sleep(random.uniform(0.03, 0.07))
+        try:
+            child.read_nonblocking(4096, timeout=0)
+        except pexpect.TIMEOUT:
+            pass
 
 
 def main() -> None:
