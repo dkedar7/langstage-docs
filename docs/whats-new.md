@@ -10,6 +10,9 @@ stage aren't listed; every package's full changelog is in its repository.
 
 ### Week of November 30
 
+- **JupyterLab 0.6.61:** the agent is told which cell your cursor is in, and whether
+  its last run failed, so "why did this cell fail?" works without counting cells or
+  selecting text. [In the sidebar](stages/jupyter.md#in-the-sidebar)
 - **Gallery:** [fix a failing notebook cell](gallery/notebook-fix.md) in JupyterLab.
   The agent traces a TypeError to how the data was loaded, fixes that cell once you
   approve, and reruns the notebook. Recorded on a real model.
