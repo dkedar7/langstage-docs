@@ -118,8 +118,8 @@ reloaded (that would discard them); the sidebar says so and points you to
 `execute_cell` interrupts the kernel when a cell times out and keeps its partial
 output, and a cell that reads stdin (`input()`) fails at once instead of hanging.
 
-The agent can also read what a cell already produced. Asked "why did cell 4 fail?", it
-calls `read_cell_outputs`, which returns the cell's saved output and traceback without
+The agent can also read what a cell already produced. Asked "why did this cell fail?"
+with the cursor in that cell, or "why did cell 4 fail?", it calls `read_cell_outputs`, which returns the cell's saved output and traceback without
 running the cell again, so the cell's side effects aren't repeated.
 `get_notebook_state` lists the cells whose saved outputs hold an error. Both read the
 notebook as last saved, and the sidebar saves your open notebooks before each turn,
@@ -168,7 +168,9 @@ was loaded, fixes that cell once you approve, and reruns the notebook.
 ## In the sidebar
 
 - **Context-aware.** Each message carries the focused notebook or file, the current
-  directory, and your selection.
+  directory, your selection, and the cell your cursor is in, with its type and
+  whether its last run raised an error (since 0.6.61). So you can leave the cursor
+  in a failed cell and ask "why did this cell fail?" without counting cells.
 - **Saves before a turn.** Before sending your message or approval, the sidebar
   saves every open notebook with unsaved changes, so the agent reads what you see in
   any tab. The saves run together and wait at most 5 seconds; one that fails or is slow
