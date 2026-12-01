@@ -78,6 +78,7 @@ nav:
       - Incident investigator: gallery/incident-investigator.md
       - Board update: gallery/board-update.md
       - Notebook fix: gallery/notebook-fix.md
+      - Weekly summary: gallery/weekly-summary.md
   - Guides:
       - Human-in-the-loop: guides/human-in-the-loop.md
       - Multi-agent supervisor: guides/multi-agent-supervisor.md

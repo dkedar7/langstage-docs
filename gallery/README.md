@@ -11,6 +11,7 @@ works on.
 | [`incident-investigator/`](incident-investigator/) | Terminal: approval menu | `cd workspace && langstage-cli --agent ../agent.py:graph` |
 | [`board-update/`](board-update/) | Documents (Codraft): suggestions, checkpoints | `langstage-codraft run --agent agent.py:graph` |
 | [`notebook-fix/`](notebook-fix/) | JupyterLab: notebook tools, approval | `cd workspace && langstage-jupyter -a ../agent.py:graph` |
+| [`weekly-summary/`](weekly-summary/) | Hermes: memory across sessions (no agent code) | `cd workspace && langstage-hermes chat` |
 
 Each agent uses Claude Sonnet 5: directly with `ANTHROPIC_API_KEY`
 (`pip install langchain-anthropic`), or through OpenRouter when `OPENROUTER_API_KEY`

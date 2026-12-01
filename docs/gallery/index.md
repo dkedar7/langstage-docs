@@ -55,13 +55,23 @@ on the model are shortened; each page says by how much.
     A notebook co-pilot traces a TypeError to how the data was loaded, fixes that
     cell once you approve, and reruns the notebook.
 
+-   [![A terminal: Hermes writes the week 48 sales summary in the format it saved to memory a session earlier, then memory show --history lists that change](../assets/gallery/weekly-summary.png)](weekly-summary.md)
+
+    **[Weekly summary that remembers](weekly-summary.md)**
+
+    Hermes · memory · two sessions
+
+    Hermes saves how you want a weekly summary, then writes next week's in a new
+    session from just "Monday summary, please."
+
 </div>
 
 ## What they have in common
 
 - **Bring your own agent.** Each one is a plain `create_agent(...)` graph with a
   handful of tools. LangStage doesn't ask you to build it a special way; you point a
-  stage at it with `--agent agent.py:graph`.
+  stage at it with `--agent agent.py:graph`. The exception is the weekly summary,
+  which runs Hermes, the family's ready-made agent, as it ships.
 - **A human where it matters.** Refunds over $100 and production config changes pause
   with LangGraph's `interrupt()`. LangStage shows the request and the decisions it
   allows in whichever stage you're using: the web app's dialog or Board, the
@@ -69,7 +79,7 @@ on the model are shortened; each page says by how much.
   In Codraft every change the agent makes to the document is a suggestion you accept.
 - **Real files.** The agents read and write a workspace you can open: tickets and
   replies, a CSV and its charts, logs and an incident note, the numbers behind a
-  board update, a notebook and the CSV it loads.
+  board update, a notebook and the CSV it loads, a shop's weekly sales.
 
 The source for every example, and the scripts that recorded them, are in the docs
 repository under

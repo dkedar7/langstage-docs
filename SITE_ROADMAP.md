@@ -13,15 +13,20 @@ two takes per sweep at most.
 
 ## Next
 
-1. **Gallery: Hermes.** Memory and skills across two sessions, then
-   `memory show --history`. Real model.
-2. **Gallery: VS Code.** Editing a repository from the panel, with an approval. Real
+1. **Gallery: VS Code.** Editing a repository from the panel, with an approval. Real
    model.
-3. **Recipes, third batch.** Add answers as questions come up, for example reading
+2. **Recipes, third batch.** Add answers as questions come up, for example reading
    `[configurable]` values in your agent, or a per-user workspace on the web app.
 
 ## Done
 
+- **Gallery: Hermes** (`docs/gallery/weekly-summary.md`): a summary format saved to
+  memory in one session and used from one line in the next, then
+  `memory show --history`. Hermes as it ships, no agent code. Skills weren't shown:
+  the review that writes them runs only after about ten tool calls or turns. Recording
+  it found langstage-hermes #246 (the memory callout never shows in chat) and fixed
+  `type_slowly` in the terminal recorder, which logged typed text only at the next
+  read, so a typed line appeared all at once.
 - **Gallery: JupyterLab** (`docs/gallery/notebook-fix.md`): a failing cell traced to
   how the CSV was loaded, the fix approved in the sidebar, and the notebook rerun.
   Linked from the JupyterLab page and "Which stage should I use?". Recording it found

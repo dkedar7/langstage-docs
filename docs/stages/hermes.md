@@ -42,6 +42,10 @@ into `<HERMES_HOME>/state.db`, so `search` can find it.
   <figcaption><code>langstage-hermes demo</code>, then <code>search</code> and <code>skills list</code>, with <code>HERMES_HOME</code> in a temp directory. No API key.</figcaption>
 </figure>
 
+To see Hermes on a real model, the Gallery's
+[weekly summary](../gallery/weekly-summary.md) has it save how you want a report in
+one session and write the next one in a new session from a single line.
+
 ## Run it standalone
 
 !!! warning "Needs a model key"
@@ -182,6 +186,9 @@ langstage-hermes audit rollback memory:user <id>  # undo one change (memory:memo
 - **Where the text lives.** The before and after text is stored in
   `<HERMES_HOME>/state.db`, next to your recorded conversations. Removing an entry
   from memory does not remove it from that log.
+
+The [weekly summary](../gallery/weekly-summary.md) Gallery example ends on
+`memory show --history` after a real session.
 
 ### Turn a memory layer off
 

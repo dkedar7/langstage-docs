@@ -7,6 +7,7 @@ two kinds of waiting are shortened, and the gallery page says so: idle gaps are 
 plays for at most a moment.
 
     python demos/gallery/render_cast.py incident.cast incident-investigator
+    python demos/gallery/render_cast.py weekly-summary.cast weekly-summary "shop — langstage-hermes"
 """
 from __future__ import annotations
 
@@ -114,6 +115,7 @@ def compress(events: list[tuple[float, str]]) -> list[tuple[float, str]]:
 
 def main() -> None:
     cast_path, stem = Path(sys.argv[1]), sys.argv[2]
+    title = sys.argv[3] if len(sys.argv) > 3 else "on-call — langstage-cli"
     header, events = load(cast_path)
     events = compress(events)
     cast = {"cols": header["width"], "rows": header["height"], "events": events}
@@ -121,7 +123,7 @@ def main() -> None:
                 .replace("__THEME__", json.dumps(THEME))
                 .replace("__BG__", THEME["background"])
                 .replace("__SIZE__", str(FONT_SIZE))
-                .replace("__TITLE__", "on-call — langstage-cli"))
+                .replace("__TITLE__", title))
     with tempfile.TemporaryDirectory(prefix="gallery-cast-", ignore_cleanup_errors=True) as tmp:
         page_file = Path(tmp) / "play.html"
         page_file.write_text(html, encoding="utf-8")
