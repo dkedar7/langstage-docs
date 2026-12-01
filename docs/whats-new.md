@@ -10,6 +10,9 @@ stage aren't listed; every package's full changelog is in its repository.
 
 ### Week of November 30
 
+- **Gallery:** [a weekly summary that remembers](gallery/weekly-summary.md), on
+  Hermes. You explain once how you want the Monday sales summary; in a new session,
+  "Monday summary, please." gets the same format. Recorded on a real model.
 - **JupyterLab 0.6.61:** the agent is told which cell your cursor is in, and whether
   its last run failed, so "why did this cell fail?" works without counting cells or
   selecting text. [In the sidebar](stages/jupyter.md#in-the-sidebar)
