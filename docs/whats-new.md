@@ -10,6 +10,12 @@ stage aren't listed; every package's full changelog is in its repository.
 
 ### Week of November 30
 
+- **Terminal 0.6.64:** `--resume <id>` and `-c` work without `-a`: they use the agent
+  the session was recorded with, so the `--list-sessions` hint runs as printed.
+  [Sessions](stages/cli.md#sessions)
+- **langstage-core 1.0.71:** tool cards show their arguments for models that send a
+  whole tool call in one piece, such as Ollama through `langchain-ollama`. Before, the
+  card showed only the tool's name. Upgrade `langstage-core` to get it on every stage.
 - **Gallery:** [a weekly summary that remembers](gallery/weekly-summary.md), on
   Hermes. You explain once how you want the Monday sales summary; in a new session,
   "Monday summary, please." gets the same format. Recorded on a real model.
