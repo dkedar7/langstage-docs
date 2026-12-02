@@ -121,6 +121,10 @@ langstage-cli --resume 3f2a                         # a specific one (an unambig
   with a different agent runs with a note naming both, but a session paused at an
   approval is refused with exit 1 and the command that resumes it with its own agent.
   Sessions saved before 0.6.59 have no recorded agent and still count for `-c`.
+- With no agent configured (no `-a`, `LANGSTAGE_AGENT_SPEC` or `langstage.toml`
+  spec), `--resume <id>` and `-c` use the agent the session was recorded with and say
+  so (since 0.6.64). So `langstage-cli --resume 3f2a` works as `--list-sessions`
+  prints it, even for a session started with `-a` or `--demo`.
 - Sessions are stored per workspace in `~/.langstage/sessions/<workspace-hash>.sqlite`
   (under `LANGSTAGE_CONFIG_HOME` if set; `LANGSTAGE_CLI_SESSIONS_DIR` moves them).
 - Turn persistence off with `--no-persist`, `LANGSTAGE_PERSIST=0`, or
