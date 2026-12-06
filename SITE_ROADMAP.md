@@ -18,7 +18,7 @@ two takes per sweep at most.
 
 ## Done
 
-- **Gallery: VS Code** (`docs/gallery/invoice-rounding.md`, PR #PRNUM): a failing
+- **Gallery: VS Code** (`docs/gallery/invoice-rounding.md`, PR #120): a failing
   invoice test traced to `round()` rounding half to even, two edits approved in the
   panel, and the tests rerun. Recorded in the extension's webview harness (the real
   panel, host logic and sidecar) with `demos/gallery/record_invoice_rounding.py`,
