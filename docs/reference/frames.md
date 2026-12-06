@@ -52,6 +52,8 @@ must ignore a frame type or a key it doesn't know.
 - **`interrupt.hitl`** *(additive, core 1.0.70)* is `true` when the pause came from
   `HumanInTheLoopMiddleware` and `false` for your own `interrupt(...)` or a legacy
   `HumanInterrupt`. Only a `hitl` pause has to be answered in the decision verbs.
+  Since core 1.0.72 `hitl` needs the full middleware shape (`action_requests` and
+  `review_configs`, each action with a `name`), not just an `action_requests` key.
 - **`error` is terminal.** Nothing follows it, and there is no `complete`. Content
   that earlier nodes already produced is streamed before it. With
   `LANGSTAGE_DEBUG=1`, the `error` frame also carries a `traceback`.

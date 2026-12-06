@@ -53,7 +53,10 @@ canonical verb.
 `decision_problems(frame)` and the task board's resume check the verbs only for a
 middleware pause. Since core 1.0.70 an `interrupt` frame says which kind it is
 (`"hitl": true`), and an answer to your own `interrupt(...)` is passed through as
-sent.
+sent. Since core 1.0.72 a pause counts as a middleware request only when its payload
+has the full `HITLRequest` shape: both `action_requests` and `review_configs` lists,
+and a `name` on every action. Your own `interrupt({"action_requests": [...]})` without
+that shape is answered in your graph's own vocabulary.
 
 ## Resuming from Python
 
