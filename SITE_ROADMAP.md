@@ -13,13 +13,18 @@ two takes per sweep at most.
 
 ## Next
 
-1. **Gallery: VS Code.** Editing a repository from the panel, with an approval. Real
-   model.
-2. **Recipes, third batch.** Add answers as questions come up, for example reading
+1. **Recipes, third batch.** Add answers as questions come up, for example reading
    `[configurable]` values in your agent, or a per-user workspace on the web app.
 
 ## Done
 
+- **Gallery: VS Code** (`docs/gallery/invoice-rounding.md`, PR #120): a failing
+  invoice test traced to `round()` rounding half to even, two edits approved in the
+  panel, and the tests rerun. Recorded in the extension's webview harness (the real
+  panel, host logic and sidecar) with `demos/gallery/record_invoice_rounding.py`,
+  which runs a Playwright spec from a langstage-vscode checkout. About $0.025 a take.
+  Recording found that tool cards collapse to thin lines once the transcript
+  overflows the panel's height; the clip uses a tall panel.
 - **Gallery: Hermes** (`docs/gallery/weekly-summary.md`): a summary format saved to
   memory in one session and used from one line in the next, then
   `memory show --history`. Hermes as it ships, no agent code. Skills weren't shown:

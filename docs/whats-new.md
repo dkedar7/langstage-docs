@@ -10,6 +10,9 @@ stage aren't listed; every package's full changelog is in its repository.
 
 ### Week of November 30
 
+- **Gallery:** [fix a failing test from the editor](gallery/invoice-rounding.md), in
+  the VS Code panel. The agent runs the tests, traces a failure to how amounts are
+  rounded, and edits the code once you approve. Recorded on a real model.
 - **Codraft 0.12.10:** when the agent renames your document, the old title is kept in
   design history and the restyle notice says so; **Undo** brings it back.
   [Design history](stages/codraft.md#design-history-undo-a-restyle-010)

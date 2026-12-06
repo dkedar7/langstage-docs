@@ -18,6 +18,16 @@
     "speedup": "none",
     "waits": "idle gaps capped at 2.5s, spinner at 1.2s"
   },
+  "invoice-rounding": {
+    "approvals": 2,
+    "model": "Claude Sonnet 5",
+    "packages": {
+      "langstage-core": "1.0.72",
+      "langstage-vscode": "0.5.49"
+    },
+    "recorded": "2026-12-06",
+    "speedup": "3x while waiting on the model"
+  },
   "notebook-fix": {
     "approvals": 1,
     "model": "Claude Sonnet 5",

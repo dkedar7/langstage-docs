@@ -111,6 +111,11 @@ yet? The status line offers **Try the demo**, the keyless `--demo=tools` agent.
 - **Errors** show inline, with the traceback collapsible; a startup failure is shown
   verbatim on the status line. **Restart the agent** is in the view's title bar.
 
+For a complete agent working in the panel, see the Gallery's
+[invoice test fix](../gallery/invoice-rounding.md): it runs a repository's tests, traces
+a failure to how amounts are rounded, edits the code once you approve, and runs the
+tests again.
+
 The panel is a preview: the design is in the extension's
 [ADR 0001](https://github.com/dkedar7/langstage-vscode/blob/main/docs/adr/0001-standalone-panel.md)
 and the changes in its
