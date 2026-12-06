@@ -55,6 +55,15 @@ on the model are shortened; each page says by how much.
     A notebook co-pilot traces a TypeError to how the data was loaded, fixes that
     cell once you approve, and reruns the notebook.
 
+-   [![The LangStage panel in VS Code: two approved edits to invoicing/totals.py, a passing test run and the agent's explanation](../assets/gallery/invoice-rounding.png)](invoice-rounding.md)
+
+    **[Fix a failing test from the editor](invoice-rounding.md)**
+
+    VS Code · LangStage panel · approval
+
+    A repository agent traces a failing invoice test to how amounts are rounded,
+    edits the code once you approve, and runs the tests again.
+
 -   [![A terminal: Hermes writes the week 48 sales summary in the format it saved to memory a session earlier, then memory show --history lists that change](../assets/gallery/weekly-summary.png)](weekly-summary.md)
 
     **[Weekly summary that remembers](weekly-summary.md)**
@@ -75,11 +84,12 @@ on the model are shortened; each page says by how much.
 - **A human where it matters.** Refunds over $100 and production config changes pause
   with LangGraph's `interrupt()`. LangStage shows the request and the decisions it
   allows in whichever stage you're using: the web app's dialog or Board, the
-  terminal's approval menu, or the JupyterLab sidebar. See [Human-in-the-loop](../guides/human-in-the-loop.md).
+  terminal's approval menu, the JupyterLab sidebar, or the VS Code panel. See [Human-in-the-loop](../guides/human-in-the-loop.md).
   In Codraft every change the agent makes to the document is a suggestion you accept.
 - **Real files.** The agents read and write a workspace you can open: tickets and
   replies, a CSV and its charts, logs and an incident note, the numbers behind a
-  board update, a notebook and the CSV it loads, a shop's weekly sales.
+  board update, a notebook and the CSV it loads, a small Python repository, a shop's
+  weekly sales.
 
 The source for every example, and the scripts that recorded them, are in the docs
 repository under
