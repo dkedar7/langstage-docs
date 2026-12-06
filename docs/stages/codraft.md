@@ -242,8 +242,7 @@ langstage-codraft import notes.md --title "Field notes" --theme modern --split s
 | Paragraphs, lists, block quotes, code | Text blocks, one per paragraph (`--split section` keeps the prose between two headings together) |
 | Tables | Table blocks (cells as plain text) |
 | A picture on its own | An image block. Embedded pictures and local files are stored with the document; a remote picture stays a link |
-| `---` / `***`, `
-ewpage`, Word page breaks | Divider and page-break blocks |
+| `---` / `***`, `\newpage` / `\pagebreak` / `\clearpage`, Word page breaks | Divider and page-break blocks |
 | GitHub alerts (`> [!NOTE]`) | Callouts |
 | Footnotes | References on the block that cites them, cited as `[@key]` and listed in a References block |
 | Reference-style links | Ordinary links |
@@ -391,6 +390,9 @@ You         1 h ago      heading case uppercase
 - **Back to before this** puts the document back to how it looked before the step: that step and
   every later change to the look are undone.
 - **A restore is a step itself**, so it can be undone the same way.
+- **The title is part of the look.** Since 0.12.10 a rename, by the agent or by you, is a step
+  that keeps the old title, and the agent's restyle notice names it (`renamed 'A' → 'B'`), so
+  **Undo** puts the old title back in headers, footers and exports.
 - **Content is never touched.** A restore changes settings, block layouts and reserved areas. It
   doesn't edit, create or delete content blocks. The exported page after an undo is the page from
   before the restyle, pixel for pixel.

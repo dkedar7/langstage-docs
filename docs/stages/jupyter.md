@@ -50,6 +50,11 @@ langstage-jupyter                             # the default agent (needs ANTHROP
 Every other option is passed through to `jupyter lab` (`--no-browser`, `--port 8889`,
 `--ServerApp.root_dir=…`).
 
+With `--no-browser` and the token the launcher generates, a launch in a terminal prints
+the login URL once (`Open: http://localhost:8888/lab?token=…`). When the output goes to
+a log or CI, it prints a pointer instead: run `jupyter server list` for the URL. To fix
+the token yourself, set `LANGSTAGE_JUPYTER_TOKEN` (since 0.6.62).
+
 - `--ask` takes its prompt as the next argument. For a prompt that starts with `-`,
   write `--ask=VALUE`. A bare `--ask` or `-a` is an error, not a launch.
 - `-a=SPEC` works like `--agent=SPEC`.

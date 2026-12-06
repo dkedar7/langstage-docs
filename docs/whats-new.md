@@ -10,6 +10,15 @@ stage aren't listed; every package's full changelog is in its repository.
 
 ### Week of November 30
 
+- **Codraft 0.12.10:** when the agent renames your document, the old title is kept in
+  design history and the restyle notice says so; **Undo** brings it back.
+  [Design history](stages/codraft.md#design-history-undo-a-restyle-010)
+- **JupyterLab 0.6.62:** `langstage-jupyter --no-browser` prints the login URL once in a
+  terminal, or a pointer to `jupyter server list` in a log.
+  [Options](stages/jupyter.md)
+- **langstage-core 1.0.72:** your own `interrupt({...})` with an `action_requests` key
+  gets your answer unchanged; only a full `HumanInTheLoopMiddleware` request is checked
+  in the decision verbs. [Human in the loop](guides/human-in-the-loop.md)
 - **Terminal 0.6.64:** `--resume <id>` and `-c` work without `-a`: they use the agent
   the session was recorded with, so the `--list-sessions` hint runs as printed.
   [Sessions](stages/cli.md#sessions)
