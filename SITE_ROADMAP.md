@@ -13,11 +13,19 @@ two takes per sweep at most.
 
 ## Next
 
-1. **Recipes, third batch.** Add answers as questions come up, for example reading
-   `[configurable]` values in your agent, or a per-user workspace on the web app.
+1. **Gallery index: a cost and time line on each card.** Each Gallery page states
+   its model and take cost; show model, cost and length on the index cards too, so
+   a reader can pick one at a glance.
+2. **Recipes, fourth batch.** Add answers as questions come up. A per-user workspace
+   on the web app was considered for batch 3 and left out: no documented option
+   gives each signed-in user their own folder (the web code has an undocumented
+   `LANGSTAGE_VIRTUAL_FS`; check what it does before writing a recipe).
 
 ## Done
 
+- **Recipes, third batch** (`docs/guides/recipes.md`, PR #122): settings from a
+  `[configurable]` table read in a tool through `RunnableConfig`, and per-conversation
+  data keyed by `thread_id`. Both blocks run in CI.
 - **Gallery: VS Code** (`docs/gallery/invoice-rounding.md`, PR #120): a failing
   invoice test traced to `round()` rounding half to even, two edits approved in the
   panel, and the tests rerun. Recorded in the extension's webview harness (the real

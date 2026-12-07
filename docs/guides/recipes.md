@@ -180,3 +180,72 @@ langstage-cli -a agent.py "Where is order A-1?"
 Each run carries the conversation's `thread_id` in its metadata, which is what
 LangSmith's Threads view groups by, so a multi-turn chat shows up as one thread.
 [LangStage vs LangSmith](../comparison.md) covers what each is for.
+
+## Read a setting from `langstage.toml` in your agent
+
+Put your agent's own settings in a `[configurable]` table. The stage passes it to
+your graph as `config["configurable"]` on every turn, so you can change a value
+without editing the agent:
+
+<!-- snippet: check -->
+```toml
+[configurable]
+refund_limit = 250
+currency = "EUR"
+```
+
+A tool reads it from the `RunnableConfig` that LangChain passes to any tool that asks
+for one. The model never sees that argument:
+
+<!-- snippet: run -->
+```python
+from langchain_core.runnables import RunnableConfig
+from langchain_core.tools import tool
+
+
+@tool
+def refund_limit(config: RunnableConfig) -> str:
+    """The largest refund the agent may approve on its own."""
+    settings = config.get("configurable", {})
+    return f"{settings.get('currency', 'USD')} {settings.get('refund_limit', 0)}"
+
+
+# What a turn does with the table above:
+print(refund_limit.invoke({}, config={"configurable": {"refund_limit": 250, "currency": "EUR"}}))
+```
+
+The terminal, the VS Code sidecar and `langstage-agui` (serving and `-m`) forward
+the table; `--show-config` lists it. See
+[Configuration](../getting-started/configuration.md#configurable).
+
+## Keep data per conversation
+
+Each conversation has its own `thread_id` in `config["configurable"]`. It stays the
+same when you continue a conversation (for example `langstage-cli -c` or
+`--resume <id>`) and is new for a new one. Key per-conversation data by it:
+
+<!-- snippet: run -->
+```python
+from langchain_core.runnables import RunnableConfig
+from langchain_core.tools import tool
+from langstage_core import Workspace, workspace_root
+
+
+@tool
+def remember(fact: str, config: RunnableConfig) -> str:
+    """Write down a fact about this conversation for later turns."""
+    thread = config["configurable"]["thread_id"]
+    path = Workspace(workspace_root()).subpath(".notes", f"{thread}.md")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a", encoding="utf-8") as f:
+        f.write(f"- {fact}\n")
+    return f"noted ({path.name})"
+
+
+print(remember.invoke({"fact": "Northwind's order A-1 ships Friday"},
+                      config={"configurable": {"thread_id": "t-1"}}))
+```
+
+For memory that the model reads back every turn, keep it in the graph's state
+instead: the checkpointer already stores that per `thread_id`. A file is for data
+you want to open, share or keep after the conversation is deleted.
