@@ -23,7 +23,7 @@ two takes per sweep at most.
 
 ## Done
 
-- **Recipes, third batch** (`docs/guides/recipes.md`, PR #PRNUM): settings from a
+- **Recipes, third batch** (`docs/guides/recipes.md`, PR #122): settings from a
   `[configurable]` table read in a tool through `RunnableConfig`, and per-conversation
   data keyed by `thread_id`. Both blocks run in CI.
 - **Gallery: VS Code** (`docs/gallery/invoice-rounding.md`, PR #120): a failing
