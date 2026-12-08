@@ -6,6 +6,16 @@ stage aren't listed; every package's full changelog is in its repository.
 <!-- Add an entry only for a new feature, command, tool, route or setting, or a changed
      default or behaviour users will notice. One or two lines, linking to the page. -->
 
+## December 2026
+
+### Week of December 7
+
+- **langstage-core 1.0.74:** answering an approval twice, or after a restart, is an
+  error (`nothing to resume …`) instead of a blank reply or an unprompted agent run.
+  [Human in the loop](guides/human-in-the-loop.md)
+- **Terminal 0.6.65:** links in a reply keep their URL, as `the docs (https://…)`.
+  [Rendering](stages/cli.md#rendering)
+
 ## November 2026
 
 ### Week of November 30

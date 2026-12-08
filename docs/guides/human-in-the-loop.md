@@ -95,6 +95,13 @@ asyncio.run(main())
 paused thread is still there for the resume. Keep the same `agent` object: a new
 in-memory checkpointer would not know the thread.
 
+A resume for a thread that isn't paused ends with an `error` frame (`RUN_ERROR` when
+served), `nothing to resume: thread 's1' is not paused on an interrupt …`, and the
+graph doesn't run. That covers an approval answered twice (a double click, a second
+tab, a retry) and a thread a restart forgot. Before langstage-core 1.0.74 the first was
+a blank turn and the second ran the agent with no prompt. The error is a
+`NothingToResumeError`, a subclass of `InvalidDecisionError`.
+
 The task engine takes the same decisions: a delegated task that interrupts parks
 in `review_needed` until you call `await runner.resume(task_id, [{"type": "approve"}])`.
 See [Shared core](../core.md#delegate-work-to-a-background-task).

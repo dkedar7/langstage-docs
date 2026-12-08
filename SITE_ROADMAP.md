@@ -13,13 +13,16 @@ two takes per sweep at most.
 
 ## Next
 
-1. **Gallery index: a cost and time line on each card.** Each Gallery page states
-   its model and take cost; show model, cost and length on the index cards too, so
-   a reader can pick one at a glance.
-2. **Recipes, fourth batch.** Add answers as questions come up. A per-user workspace
+1. **Recipes, fourth batch.** Add answers as questions come up. A per-user workspace
    on the web app was considered for batch 3 and left out: no documented option
    gives each signed-in user their own folder (the web code has an undocumented
    `LANGSTAGE_VIRTUAL_FS`; check what it does before writing a recipe).
+
+## Dropped
+
+- **Gallery index: a cost and time line on each card** (dropped Dec 8). Every entry
+  is recorded on the same model, which the index intro already names, and only one
+  page records a take cost, so the line would repeat itself or be blank on most cards.
 
 ## Done
 

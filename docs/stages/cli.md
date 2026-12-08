@@ -176,7 +176,9 @@ langstage-cli --verify -a my_agent.py:graph || { echo "agent broken" >&2; exit 1
 ## Rendering
 
 - **Markdown.** Replies render bold, italics, inline code, links, and fenced code
-  blocks. Styling is applied per line as the reply streams, so a `**bold**` span
+  blocks. A link keeps its URL: `[the docs](https://example.org/docs)` shows as an
+  underlined `the docs (https://example.org/docs)`, and as plain text under `NO_COLOR`
+  (since 0.6.65). Styling is applied per line as the reply streams, so a `**bold**` span
   split across tokens still renders, and code spans and `* bullets` are left alone.
 - **Messages and tools.** Each assistant message starts its own block, a message's
   text prints before its own tool calls, and tool results never run into an open
