@@ -92,6 +92,22 @@ In the interactive loop:
 
 **Tab** completes commands, and **Ctrl+C** exits.
 
+**Multi-line messages** (since 0.6.66). A pasted question with a traceback or a code
+snippet is sent as one message, with its line breaks and indentation, and no line in
+it runs as a command, so a pasted `/reset` is just text. To type several lines, open a
+block with `"""` and close it with a line ending in `"""`:
+
+<!-- snippet: skip -->
+```text
+❯ """
+… Explain this function:
+…     def f(x): return x * 2
+… """
+```
+
+A paste is recognized because its lines arrive together, so lines you type ahead while
+a turn is running are sent together too.
+
 In the approval menu, **↑**/**↓** or an option's number moves the highlight, and
 **Enter** confirms it. **Esc**, **q**, **Ctrl+D** and **Ctrl+C** leave without deciding:
 the CLI exits `2` and the turn stays paused.
