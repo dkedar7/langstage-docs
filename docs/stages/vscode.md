@@ -253,7 +253,8 @@ langstage-vscode-sidecar --demo=tools --repl                 # multi-turn; answe
   `:quit` or Ctrl-D exits.
 - **`--demo=tools`** is the keyless rich demo. Its trigger phrases are
   `use a tool`, `think` and `ask me`; anything else is echoed.
-- **`--traceback`** (or `LANGSTAGE_DEBUG=1`) shows where your agent crashed.
+- **`--traceback`** (or `LANGSTAGE_DEBUG=1`) shows where your agent crashed, during a
+  turn or, since 0.5.51, while it loads.
 - **`--version`** names the runtime, e.g. `langstage-vscode-sidecar 0.5.35
   (langstage-core 1.0.40, ag-ui-langgraph 0.0.45)`.
 

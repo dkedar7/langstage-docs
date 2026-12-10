@@ -295,6 +295,12 @@ langstage-hermes cron daemon            # run forever
 - `--schedule` takes an interval (`30m`, `every 2h`), a standard cron expression
   (including `MON-FRI`, `JAN`, and `@daily` / `@hourly` / `@weekly`), or a one-shot
   `once at 2026-10-01T09:00`. A one-shot time in the past is refused.
+- A job runs in the directory it was created in: the chat's workspace
+  (`--workspace`, `[workspace] root`), else the current directory, wherever the daemon
+  or `cron run-due` is started. Its file tools are rooted there. `cron create --workdir
+  DIR` sets it, `cron list` shows it, and a run whose directory is gone fails with
+  `workdir missing: …` (since 0.5.20). Jobs created earlier run in the daemon's
+  directory, as before.
 - `pause`, `resume` and `delete` manage jobs. A one-shot job whose run failed stays
   in the list, disabled, with its error.
 - A failed run logs one line; set `LANGSTAGE_DEBUG=1` for the traceback. When the

@@ -10,6 +10,12 @@ stage aren't listed; every package's full changelog is in its repository.
 
 ### Week of December 7
 
+- **Hermes 0.5.20:** a cron job runs in the directory it was created in, so "summarize
+  this repo every morning" reads the repo, not wherever the daemon started.
+  `cron create --workdir` sets it. [Scheduled runs](stages/hermes.md#scheduled-runs-cron)
+- **Terminal 0.6.66:** a pasted multi-line prompt is sent as one message, and a pasted
+  `/reset` is just text. Type several lines in a `"""` block.
+  [Interactive commands](stages/cli.md#interactive-commands)
 - **langstage-core 1.0.74:** answering an approval twice, or after a restart, is an
   error (`nothing to resume …`) instead of a blank reply or an unprompted agent run.
   [Human in the loop](guides/human-in-the-loop.md)
