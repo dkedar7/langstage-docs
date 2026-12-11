@@ -249,3 +249,57 @@ print(remember.invoke({"fact": "Northwind's order A-1 ships Friday"},
 For memory that the model reads back every turn, keep it in the graph's state
 instead: the checkpointer already stores that per `thread_id`. A file is for data
 you want to open, share or keep after the conversation is deleted.
+
+## Cap the model and tool calls in a turn
+
+A model that keeps calling tools can run up cost before you notice. LangChain's
+limit middleware ends the loop for you, and it's part of your agent, so every stage
+honors it:
+
+<!-- snippet: run -->
+```python
+from itertools import count
+
+from langchain.agents import create_agent
+from langchain.agents.middleware import ModelCallLimitMiddleware, ToolCallLimitMiddleware
+from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
+from langchain_core.messages import AIMessage
+from langchain_core.tools import tool
+
+
+@tool
+def search_orders(query: str) -> str:
+    """Search Acme's order system."""
+    return "no match"
+
+
+class StubbornModel(GenericFakeChatModel):
+    """A stand-in model that never stops searching. Use your real model here."""
+
+    def bind_tools(self, tools, **kw):
+        return self
+
+
+model = StubbornModel(messages=(
+    AIMessage(content="", tool_calls=[{"name": "search_orders", "args": {"query": f"A-{i}"}, "id": f"c{i}"}])
+    for i in count()
+))
+
+graph = create_agent(
+    model,
+    tools=[search_orders],
+    middleware=[
+        ModelCallLimitMiddleware(run_limit=10),                           # model calls per turn
+        ToolCallLimitMiddleware(tool_name="search_orders", run_limit=3),  # this tool, per turn
+    ],
+)
+
+result = graph.invoke({"messages": [{"role": "user", "content": "Find Northwind's order"}]})
+print(result["messages"][-1].content)  # Model call limits exceeded: run limit (10/10)
+```
+
+A turn is one message from the user. Past the tool's limit, the model is told to stop
+calling that tool. Past the model limit, the turn ends with the message above
+(`exit_behavior="error"` raises instead). `thread_limit=` counts across the whole
+conversation; the stages' checkpointer keeps that count. Leave out `tool_name` to
+count every tool.
