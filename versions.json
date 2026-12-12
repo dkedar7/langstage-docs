@@ -4,7 +4,7 @@
     "langstage-core": "1.0.75",
     "langstage": "0.14.5",
     "langstage-cli": "0.6.66",
-    "langstage-hermes": "0.5.21",
+    "langstage-hermes": "0.5.22",
     "langstage-jupyter": "0.6.62",
     "langstage-vscode": "0.5.51",
     "langstage-codraft": "0.12.11"

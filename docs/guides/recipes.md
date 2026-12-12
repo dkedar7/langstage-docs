@@ -303,3 +303,27 @@ calling that tool. Past the model limit, the turn ends with the message above
 (`exit_behavior="error"` raises instead). `thread_limit=` counts across the whole
 conversation; the stages' checkpointer keeps that count. Leave out `tool_name` to
 count every tool.
+
+## Give Hermes your team's runbooks
+
+Put long-form notes (runbooks, conventions, project background) in Markdown files
+under `<HERMES_HOME>/memories/notes/` (`~/.langstage-hermes` unless `HERMES_HOME` is set), and
+turn on the notes provider in `langstage-hermes.toml`:
+
+<!-- snippet: check -->
+```toml
+[memory]
+provider = "markdown"
+```
+
+The agent then has a `memory_recall` tool and searches the notes when a question
+calls for them, returning the matching sections with their file names. Preview what
+a question would find, offline and keyless:
+
+<!-- snippet: check -->
+```bash
+langstage-hermes memory notes "roll back a deploy"
+```
+
+Unlike `MEMORY.md`, the notes aren't added to every prompt, so they can be long. See
+[Hermes](../stages/hermes.md#look-inside-offline).
