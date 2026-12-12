@@ -10,6 +10,9 @@ stage aren't listed; every package's full changelog is in its repository.
 
 ### Week of December 7
 
+- **Hermes 0.5.22:** with `memory.provider = "markdown"`, the agent searches your notes
+  in `memories/notes/` with a new `memory_recall` tool. Before, it never saw them.
+  [Look inside, offline](stages/hermes.md#look-inside-offline)
 - **Hermes 0.5.20:** a cron job runs in the directory it was created in, so "summarize
   this repo every morning" reads the repo, not wherever the daemon started.
   `cron create --workdir` sets it. [Scheduled runs](stages/hermes.md#scheduled-runs-cron)

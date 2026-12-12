@@ -153,6 +153,10 @@ langstage-hermes tools --implemented-only                     # the toolsets and
 - `memory show` prints each layer's size against its budget. An over-budget layer is
   still injected in full; the agent's `memory` tool just refuses new entries until
   it's trimmed.
+- `memory notes` previews your long-form notes: Markdown files in
+  `<HERMES_HOME>/memories/notes/`. Set `memory.provider = "markdown"` and the agent
+  gets a `memory_recall` tool that runs the same search when a question calls for
+  your notes (since 0.5.22). A note that isn't UTF-8 is skipped with a warning.
 
 ### See and undo memory changes
 

@@ -28,6 +28,8 @@ two takes per sweep at most.
 
 ## Done
 
+- **Recipes, fifth batch, first item** (`docs/guides/recipes.md`): give Hermes your
+  team's runbooks with `memory.provider = "markdown"` and `memory_recall` (Hermes 0.5.22).
 - **Recipes, fourth batch** (`docs/guides/recipes.md`): cap model and tool calls
   per turn with LangChain's limit middleware. The block runs keyless in CI.
 - **Recipes, third batch** (`docs/guides/recipes.md`, PR #122): settings from a
