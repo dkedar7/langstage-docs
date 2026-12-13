@@ -110,7 +110,9 @@ a turn is running are sent together too.
 
 In the approval menu, **↑**/**↓** or an option's number moves the highlight, and
 **Enter** confirms it. **Esc**, **q**, **Ctrl+D** and **Ctrl+C** leave without deciding:
-the CLI exits `2` and the turn stays paused.
+the CLI exits `2` and the turn stays paused. It says so on stderr and names the
+command that picks the turn up again, `langstage-cli -c` (or `--resume <id>`); see
+[Sessions](#sessions).
 
 In Git Bash / mintty, which can't drive the arrow-key menu, the same options are
 numbered and you type a number or the start of an option's name (`a`, `r`), then
