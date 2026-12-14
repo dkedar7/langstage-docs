@@ -106,7 +106,8 @@ block with `"""` and close it with a line ending in `"""`:
 ```
 
 A paste is recognized because its lines arrive together, so lines you type ahead while
-a turn is running are sent together too.
+a turn is running are sent together too. Inside a paste, `"""` is just text: a snippet that
+starts with a docstring is sent as-is (since 0.6.68).
 
 In the approval menu, **↑**/**↓** or an option's number moves the highlight, and
 **Enter** confirms it. **Esc**, **q**, **Ctrl+D** and **Ctrl+C** leave without deciding:

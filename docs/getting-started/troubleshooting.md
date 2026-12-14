@@ -143,6 +143,17 @@ $env:PYTHONIOENCODING = "utf-8"   # PowerShell
 [Windows and console output](../reference/windows.md) has the other shells and the
 other Windows behavior.
 
+## The terminal shows `…` and doesn't answer
+
+A line you typed that starts with `"""` opened a multi-line block, and the terminal is
+waiting for the rest of the message. Everything you type now is part of that message,
+even `/quit`. Type a line ending in `"""` to close the block and send it. See
+[Multi-line messages](../stages/cli.md#interactive-commands).
+
+Pasted text doesn't open a block. Before Terminal 0.6.68, a paste whose first line
+started with `"""` (a Python docstring) did; upgrade with
+`pip install -U langstage-cli`.
+
 ## A run exits with code 2
 
 Exit code `2` isn't a failure. The agent paused on a human-in-the-loop interrupt (an

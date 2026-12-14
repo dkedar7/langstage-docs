@@ -14,9 +14,10 @@ two takes per sweep at most.
 ## Next
 
 1. **Recipes, fifth batch.** Add answers as questions come up. A per-user workspace
-   on the web app was considered for batch 3 and left out: no documented option
-   gives each signed-in user their own folder (the web code has an undocumented
-   `LANGSTAGE_VIRTUAL_FS`; check what it does before writing a recipe). Tools from
+   on the web app was considered for batch 3 and left out: no option gives each
+   signed-in user their own folder (checked Dec 14: `LANGSTAGE_VIRTUAL_FS` gives each
+   chat session an in-memory filesystem for the web app's built-in tools; it is per
+   session, not per user). Tools from
    an MCP server (`langchain-mcp-adapters`) would be a good one, but its block needs
    that package in `tests/snippets/requirements.txt`: ask Kedar before adding it.
 
@@ -28,6 +29,9 @@ two takes per sweep at most.
 
 ## Done
 
+- **Troubleshooting: the terminal shows `…` and doesn't answer**
+  (`docs/getting-started/troubleshooting.md`): an open `"""` block, how to close it, and
+  the pasted-docstring fix (Terminal 0.6.68).
 - **Troubleshooting: picking up a paused turn** (`docs/getting-started/troubleshooting.md`,
   "A run exits with code 2"): `langstage-cli -c` after leaving the approval menu (Terminal 0.6.67).
 - **Recipes, fifth batch, first item** (`docs/guides/recipes.md`): give Hermes your
