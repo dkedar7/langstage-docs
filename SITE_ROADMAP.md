@@ -17,9 +17,10 @@ two takes per sweep at most.
    on the web app was considered for batch 3 and left out: no option gives each
    signed-in user their own folder (checked Dec 14: `LANGSTAGE_VIRTUAL_FS` gives each
    chat session an in-memory filesystem for the web app's built-in tools; it is per
-   session, not per user). Tools from
-   an MCP server (`langchain-mcp-adapters`) would be a good one, but its block needs
-   that package in `tests/snippets/requirements.txt`: ask Kedar before adding it.
+   session, not per user). The MCP
+   recipe's blocks are `skip` (verified by hand on Dec 15); to test them in CI,
+   `langchain-mcp-adapters` and `mcp` would need to join
+   `tests/snippets/requirements.txt`: ask Kedar first.
 
 ## Dropped
 
@@ -29,6 +30,10 @@ two takes per sweep at most.
 
 ## Done
 
+- **Recipes, fifth batch: tools from an MCP server** (`docs/guides/recipes.md`):
+  `MultiServerMCPClient` with a small FastMCP server. The blocks are `skip`; checked by
+  hand with langchain-mcp-adapters 0.3.2 through the terminal, `langstage chat` and
+  `langstage check --live`.
 - **Troubleshooting: the terminal shows `…` and doesn't answer**
   (`docs/getting-started/troubleshooting.md`): an open `"""` block, how to close it, and
   the pasted-docstring fix (Terminal 0.6.68).
