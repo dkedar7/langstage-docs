@@ -109,6 +109,61 @@ such as deepagents' `FilesystemBackend(root_dir=workspace_root())`. See
 [Configuration](../getting-started/configuration.md#relative-paths-resolve-against-the-file-theyre-in)
 for how relative paths resolve.
 
+## Use tools from an MCP server
+
+Load the server's tools with LangChain's MCP adapters (`pip install
+langchain-mcp-adapters`) and pass them to your agent like any other tools:
+
+<!-- snippet: skip -->
+```python
+import asyncio
+import sys
+
+from langchain.agents import create_agent
+from langchain_mcp_adapters.client import MultiServerMCPClient
+
+client = MultiServerMCPClient(
+    {
+        "orders": {
+            "command": sys.executable,
+            "args": ["orders_server.py"],
+            "transport": "stdio",
+        },
+    }
+)
+tools = asyncio.run(client.get_tools())
+
+graph = create_agent("anthropic:claude-sonnet-5", tools=tools)
+```
+
+Here `orders_server.py` is a small server written with the MCP SDK (`pip install
+mcp`):
+
+<!-- snippet: skip -->
+```python
+from mcp.server.fastmcp import FastMCP
+
+mcp = FastMCP("orders")
+
+
+@mcp.tool()
+def order_status(order_id: str) -> str:
+    """Look up an Acme order's status."""
+    return f"Order {order_id}: shipped"
+
+
+if __name__ == "__main__":
+    mcp.run()
+```
+
+Any MCP server works the same way. For a published one, set `"command"` and `"args"`
+to the command its README gives (for example `npx` and the package name), or use
+`"transport": "streamable_http"` with a `"url"` for a remote server. The tools are
+listed once, when a stage loads the agent. Each call starts the stdio server again,
+so run the stage from the folder the relative `args` path assumes. Tool calls show in
+every stage like any other tool, and
+[Ask before a tool runs](#ask-before-a-tool-runs) works with them by name.
+
 ## Run a prompt on a schedule
 
 Pick the one that matches where the agent lives:
