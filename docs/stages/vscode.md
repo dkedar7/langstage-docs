@@ -141,7 +141,7 @@ are answered with buttons or slash commands; see
 
 | Setting | What it is | Default |
 |---|---|---|
-| `langstage.agentSpec` | Your agent, as `path/to/agent.py:graph` or `module:graph`. | falls back to `LANGSTAGE_AGENT_SPEC` / `langstage.toml` |
+| `langstage.agentSpec` | Your agent, as `path/to/agent.py:graph` or `module:graph`. Takes the same variables as `langstage.pythonPath`. | falls back to `LANGSTAGE_AGENT_SPEC` / `langstage.toml` |
 | `langstage.pythonPath` | The Python interpreter that has `langstage-vscode` installed. | the workspace's `.venv`, else `python` |
 
 **Which Python runs the sidecar** (extension 0.6.7+). With `langstage.pythonPath` empty,
@@ -158,9 +158,14 @@ team can commit it in `.vscode/settings.json` next to `langstage.toml`:
 <!-- snippet: skip -->
 ```json
 {
-  "langstage.pythonPath": "${workspaceFolder}/backend/.venv"
+  "langstage.pythonPath": "${workspaceFolder}/backend/.venv",
+  "langstage.agentSpec": "${workspaceFolder}/backend/agent.py:graph"
 }
 ```
+
+`langstage.agentSpec` takes the same variables (extension 0.6.8+), so
+`${workspaceFolder:<name>}` can point at an agent in another folder of a multi-root
+workspace. A relative spec resolves against the first folder.
 
 The full order is `langstage.pythonPath`, the legacy `deepagent.pythonPath`,
 `LANGSTAGE_PYTHON` in the editor's environment, the workspace venv, then `python` on
