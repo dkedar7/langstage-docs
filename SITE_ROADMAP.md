@@ -30,6 +30,9 @@ two takes per sweep at most.
 
 ## Done
 
+- **Troubleshooting: a VS Code agent spec with `${workspaceFolder}`**
+  (`docs/getting-started/troubleshooting.md`, "The agent spec won't load"): the literal
+  variable in the error, and the fix (VS Code extension 0.6.8).
 - **Recipes, fifth batch: tools from an MCP server** (`docs/guides/recipes.md`):
   `MultiServerMCPClient` with a small FastMCP server. The blocks are `skip`; checked by
   hand with langchain-mcp-adapters 0.3.2 through the terminal, `langstage chat` and

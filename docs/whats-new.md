@@ -8,6 +8,12 @@ stage aren't listed; every package's full changelog is in its repository.
 
 ## December 2026
 
+### Week of December 14
+
+- **VS Code extension 0.6.8:** `langstage.agentSpec` takes `${workspaceFolder}`, `~`
+  and the other variables `langstage.pythonPath` does, so a team can commit
+  `"${workspaceFolder}/backend/agent.py:graph"`. [Configuration](stages/vscode.md#configuration)
+
 ### Week of December 7
 
 - **Hermes 0.5.22:** with `memory.provider = "markdown"`, the agent searches your notes

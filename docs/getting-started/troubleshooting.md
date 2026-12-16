@@ -50,6 +50,7 @@ can fail on its own:
 | You see | It means | Fix |
 |---|---|---|
 | `FileNotFoundError: Agent file not found: …` | The path is resolved against the current directory, or against the TOML file it's written in. | Use a path relative to where you run the command, or an absolute one. `~` works on every platform. |
+| `Agent file not found: …/${workspaceFolder}/…` (VS Code) | Before extension 0.6.8, `langstage.agentSpec` didn't expand variables. | Update the extension, or use a path relative to the workspace folder. [Configuration](../stages/vscode.md#configuration) |
 | `ModuleNotFoundError: No module named 'my_pkg'` | A module spec, and the package isn't importable from this Python. | Install the package into the same environment as LangStage, or use a file path instead. |
 | `ModuleNotFoundError: No module named 'langchain_openai'` | The agent file loaded, but one of **its** imports is missing. | Install the agent's own dependencies. LangStage only brings `langgraph`. |
 | `AttributeError: Module '…' has no attribute 'graph'` | The file loaded, but the variable isn't called `graph`. | Name it in the spec: `agent.py:agent`. |
