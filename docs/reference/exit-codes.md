@@ -54,6 +54,22 @@ The bundled tool demo interrupts on "ask me", so this prints
 uses the same exit code to check, on every pull request, that a gated tool still waits. See
 [Human-in-the-loop](../guides/human-in-the-loop.md) for how to answer a pause.
 
+In the terminal, a paused run is saved, so a later command can answer it. Name the same
+agent and continue the session. `--no-interactive` approves the pending action, then
+sends the new message:
+
+<!-- snippet: run no-errexit -->
+```bash
+langstage-cli -a langstage_core.demo.tools:graph "ask me" < /dev/null
+echo "exit $?"                     # 2: paused
+langstage-cli -a langstage_core.demo.tools:graph -c --no-interactive "go on" < /dev/null
+echo "exit $?"                     # 0: approved, then answered
+```
+
+When a run pauses, the CLI prints this command on stderr (since `langstage-cli`
+0.6.69 it includes `-a` when you gave the agent that way). See
+[Sessions](../stages/cli.md#sessions).
+
 ## What each command returns
 
 The commands that run one turn, or one check, and exit are the ones to use in

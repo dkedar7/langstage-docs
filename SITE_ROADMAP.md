@@ -30,6 +30,9 @@ two takes per sweep at most.
 
 ## Done
 
+- **Exit codes: answer a pause from a later command** (`docs/reference/exit-codes.md`,
+  "Tell a pause from a failure"): `-a … -c --no-interactive` after an exit `2`, as a run
+  block (Terminal 0.6.69).
 - **Troubleshooting: a VS Code agent spec with `${workspaceFolder}`**
   (`docs/getting-started/troubleshooting.md`, "The agent spec won't load"): the literal
   variable in the error, and the fix (VS Code extension 0.6.8).

@@ -164,8 +164,8 @@ how to tell the two apart, and [Human-in-the-loop](../guides/human-in-the-loop.m
 how to answer the pause.
 
 In the terminal, leaving the approval menu (Esc, Ctrl+C, **Exit**) is one way to get
-there. Run `langstage-cli -c` with the same agent to answer the approval and finish
-the turn. A plain `langstage-cli "…"` starts a new session and leaves the paused one
+there. Run the command it prints, `langstage-cli -c` with the same agent (for example
+`langstage-cli -a agent.py:graph -c`), to answer the approval and finish the turn. A plain `langstage-cli "…"` starts a new session and leaves the paused one
 where it is. See [Sessions](../stages/cli.md#sessions).
 
 ## A setting doesn't take effect
