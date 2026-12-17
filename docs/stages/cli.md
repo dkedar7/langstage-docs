@@ -112,7 +112,8 @@ starts with a docstring is sent as-is (since 0.6.68).
 In the approval menu, **↑**/**↓** or an option's number moves the highlight, and
 **Enter** confirms it. **Esc**, **q**, **Ctrl+D** and **Ctrl+C** leave without deciding:
 the CLI exits `2` and the turn stays paused. It says so on stderr and names the
-command that picks the turn up again, `langstage-cli -c` (or `--resume <id>`); see
+command that picks the turn up again, `langstage-cli -c` (or `--resume <id>`), with
+`-a <spec>` added when you named the agent with `-a` (since 0.6.69); see
 [Sessions](#sessions).
 
 In Git Bash / mintty, which can't drive the arrow-key menu, the same options are
