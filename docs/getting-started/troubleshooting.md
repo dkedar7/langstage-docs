@@ -183,6 +183,30 @@ langstage-cli --show-config # terminal
 
 See [Configuration](configuration.md#see-what-resolved).
 
+## Hermes never uses my notes
+
+Notes in `<HERMES_HOME>/memories/notes/*.md` reach the agent only when the notes
+provider is on, and it's off by default. Turn it on in `langstage-hermes.toml`:
+
+<!-- snippet: check -->
+```toml
+[memory]
+provider = "markdown"
+```
+
+Then check both sides, offline and keyless:
+
+<!-- snippet: skip -->
+```bash
+langstage-hermes memory notes "rollback"   # what a question would find
+langstage-hermes tools --toolset memory    # lists memory_recall once the agent gets it
+```
+
+If `memory notes` ends with `note: the agent won't recall these notes: …`, the rest of
+that line says why: the provider isn't set or isn't registered, the `memory` toolset
+is in `agent.disabled_toolsets`, or both memory layers are off. See
+[Give Hermes your team's runbooks](../guides/recipes.md#give-hermes-your-teams-runbooks).
+
 ## Still stuck
 
 Re-run with `-v` for the full traceback, then

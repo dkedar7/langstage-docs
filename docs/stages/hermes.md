@@ -156,7 +156,9 @@ langstage-hermes tools --implemented-only                     # the toolsets and
 - `memory notes` previews your long-form notes: Markdown files in
   `<HERMES_HOME>/memories/notes/`. Set `memory.provider = "markdown"` and the agent
   gets a `memory_recall` tool that runs the same search when a question calls for
-  your notes (since 0.5.22). A note that isn't UTF-8 is skipped with a warning.
+  your notes (since 0.5.22). Without it, the preview ends with a note that the agent
+  won't recall them, and `tools` lists `memory_recall` only when the agent gets it
+  (0.5.24). A note that isn't UTF-8 is skipped with a warning.
 
 ### See and undo memory changes
 
