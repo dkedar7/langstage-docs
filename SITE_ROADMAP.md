@@ -30,6 +30,9 @@ two takes per sweep at most.
 
 ## Done
 
+- **Troubleshooting: Hermes never uses my notes**
+  (`docs/getting-started/troubleshooting.md`): turn on `memory.provider = "markdown"`,
+  then check with `memory notes` and `tools --toolset memory` (Hermes 0.5.24).
 - **Exit codes: answer a pause from a later command** (`docs/reference/exit-codes.md`,
   "Tell a pause from a failure"): `-a … -c --no-interactive` after an exit `2`, as a run
   block (Terminal 0.6.69).
