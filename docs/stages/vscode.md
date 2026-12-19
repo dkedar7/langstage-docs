@@ -83,6 +83,9 @@ turns through the shared [`langstage-core`](../core.md) AG-UI bridge.
    `langstage-vscode` is in the workspace folder's `.venv`, the extension finds it
    (0.6.7+). Otherwise set `langstage.pythonPath` to the interpreter that has it.
 
+!!! tip "If something goes wrong"
+    [Troubleshooting](../getting-started/troubleshooting.md) covers [an agent spec that won't load](../getting-started/troubleshooting.md#the-agent-spec-wont-load), [a missing provider package](../getting-started/troubleshooting.md#a-provider-package-is-missing), [a missing API key](../getting-started/troubleshooting.md#no-api-key-it-may-say-connection-error), and more.
+
 ## The LangStage panel
 
 Open the **LangStage** view in the activity bar (or run **LangStage: Open the

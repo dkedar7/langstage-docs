@@ -31,6 +31,9 @@ langstage-cli -f ./prompt.md                                   # read the messag
   ![langstage-cli in a terminal](../assets/screenshots/cli.png){ width="720" }
 </figure>
 
+!!! tip "If something goes wrong"
+    [Troubleshooting](../getting-started/troubleshooting.md) covers [no agent specified](../getting-started/troubleshooting.md#no-agent-specified), [a missing API key](../getting-started/troubleshooting.md#no-api-key-it-may-say-connection-error), [a terminal that shows `…`](../getting-started/troubleshooting.md#the-terminal-shows-and-doesnt-answer), [exit code 2](../getting-started/troubleshooting.md#a-run-exits-with-code-2), and more.
+
 ## Demo
 
 === "Interactive: langstage-cli"

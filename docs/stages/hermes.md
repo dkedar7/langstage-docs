@@ -35,6 +35,9 @@ home that is removed afterwards (`--keep-workspace` keeps it), so nothing lands 
 your real skill library. If `HERMES_HOME` is set, only the demo session is copied
 into `<HERMES_HOME>/state.db`, so `search` can find it.
 
+!!! tip "If something goes wrong"
+    [Troubleshooting](../getting-started/troubleshooting.md) covers [a missing API key](../getting-started/troubleshooting.md#no-api-key-it-may-say-connection-error), [notes the agent never uses](../getting-started/troubleshooting.md#hermes-never-uses-my-notes), [a setting that doesn't take effect](../getting-started/troubleshooting.md#a-setting-doesnt-take-effect), and more.
+
 ## Demo
 
 <figure markdown="span">

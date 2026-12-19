@@ -41,6 +41,9 @@ kernel's working directory is left alone. In a script or from the CLI, `run()` m
 the workspace the process's working directory, so your agent's relative file writes
 land where the file browser shows them.
 
+!!! tip "If something goes wrong"
+    [Troubleshooting](../getting-started/troubleshooting.md) covers [no agent specified](../getting-started/troubleshooting.md#no-agent-specified), [a missing API key](../getting-started/troubleshooting.md#no-api-key-it-may-say-connection-error), [a busy port](../getting-started/troubleshooting.md#the-port-is-already-in-use), [a setting that doesn't take effect](../getting-started/troubleshooting.md#a-setting-doesnt-take-effect), and more.
+
 ## Demo
 
 <figure markdown="span">
