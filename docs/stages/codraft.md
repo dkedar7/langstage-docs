@@ -40,6 +40,9 @@ langstage-codraft install-browser
   <figcaption>"Address all comments": each suggestion waits on its block for you to accept or reject.</figcaption>
 </figure>
 
+!!! tip "If something goes wrong"
+    [Troubleshooting](../getting-started/troubleshooting.md) covers [a missing API key](../getting-started/troubleshooting.md#no-api-key-it-may-say-connection-error), [a missing provider package](../getting-started/troubleshooting.md#a-provider-package-is-missing), [a busy port](../getting-started/troubleshooting.md#the-port-is-already-in-use), and more.
+
 ## What you get
 
 - **Blocks on pages.**

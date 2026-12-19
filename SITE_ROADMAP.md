@@ -30,6 +30,9 @@ two takes per sweep at most.
 
 ## Done
 
+- **Troubleshooting from every stage page**: a short "If something goes wrong" tip
+  after each stage's Quickstart (and the Quickstart's step 3) linking the sections that
+  stage hits most. No stage page linked Troubleshooting before.
 - **Troubleshooting: Hermes never uses my notes**
   (`docs/getting-started/troubleshooting.md`): turn on `memory.provider = "markdown"`,
   then check with `memory notes` and `tools --toolset memory` (Hermes 0.5.24).

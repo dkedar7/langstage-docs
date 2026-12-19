@@ -27,6 +27,9 @@ langstage-jupyter                             # the default agent (needs ANTHROP
   <figcaption>The chat sidebar, light and dark. It follows JupyterLab's own theme.</figcaption>
 </figure>
 
+!!! tip "If something goes wrong"
+    [Troubleshooting](../getting-started/troubleshooting.md) covers [a missing API key](../getting-started/troubleshooting.md#no-api-key-it-may-say-connection-error), ["Event loop is closed"](../getting-started/troubleshooting.md#the-second-turn-fails-with-event-loop-is-closed), [a busy port](../getting-started/troubleshooting.md#the-port-is-already-in-use), and more.
+
 ## Demo
 
 <figure markdown="span">

@@ -109,6 +109,9 @@ Resolved config  (value  [source]):
   ...
 ```
 
+!!! tip "If something goes wrong"
+    [Troubleshooting](troubleshooting.md) covers [an agent spec that won't load](troubleshooting.md#the-agent-spec-wont-load), [a missing provider package](troubleshooting.md#a-provider-package-is-missing), [a missing API key](troubleshooting.md#no-api-key-it-may-say-connection-error), and more.
+
 ## 4. Try a stage with no API key
 
 Every surface has a keyless demo, good for a first look, a screenshot or a test:
