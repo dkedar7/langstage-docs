@@ -30,6 +30,10 @@ two takes per sweep at most.
 
 ## Done
 
+- **Troubleshooting: a Codraft export says blocks are cut off**
+  (`docs/getting-started/troubleshooting.md`): the three causes (a fixed box, a reserved
+  area, a page with no room) and their fixes, `layout-check` and `export --strict` for CI;
+  linked from the Codraft tip (Codraft 0.12.12).
 - **Troubleshooting from every stage page**: a short "If something goes wrong" tip
   after each stage's Quickstart (and the Quickstart's step 3) linking the sections that
   stage hits most. No stage page linked Troubleshooting before.
