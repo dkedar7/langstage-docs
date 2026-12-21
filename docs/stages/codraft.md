@@ -41,7 +41,7 @@ langstage-codraft install-browser
 </figure>
 
 !!! tip "If something goes wrong"
-    [Troubleshooting](../getting-started/troubleshooting.md) covers [a missing API key](../getting-started/troubleshooting.md#no-api-key-it-may-say-connection-error), [a missing provider package](../getting-started/troubleshooting.md#a-provider-package-is-missing), [a busy port](../getting-started/troubleshooting.md#the-port-is-already-in-use), and more.
+    [Troubleshooting](../getting-started/troubleshooting.md) covers [a missing API key](../getting-started/troubleshooting.md#no-api-key-it-may-say-connection-error), [a missing provider package](../getting-started/troubleshooting.md#a-provider-package-is-missing), [a busy port](../getting-started/troubleshooting.md#the-port-is-already-in-use), [blocks cut off in an export](../getting-started/troubleshooting.md#a-codraft-export-says-blocks-are-cut-off), and more.
 
 ## What you get
 
@@ -678,7 +678,9 @@ unnoticed:
   height or a box that would cut off its text, table or cells. The refusal names the height the
   content needs. Shortening a block is a content change, and that is a suggestion you approve. Since
   0.12.4 it also refuses a pin that would put a text block even partly off the page (an image may
-  bleed, as long as most of it stays on the page), or onto a page past the last one. The check is
+  bleed, as long as most of it stays on the page), or onto a page past the last one. Since
+  0.12.12 a reserved area (`reserve_area`) that leaves no room on its page is refused, and
+  one that cuts blocks off says so, so the agent fixes it in the same turn. The check is
   in the tool, so MCP clients and bring-your-own agents get it too.
 - **An export says what it cut off.** You can still give a block any height in the Block panel
   (the panel says how much is cut off and offers **Fit the content**). Every way to export then

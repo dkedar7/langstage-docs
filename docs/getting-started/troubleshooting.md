@@ -207,6 +207,32 @@ that line says why: the provider isn't set or isn't registered, the `memory` too
 is in `agent.disabled_toolsets`, or both memory layers are off. See
 [Give Hermes your team's runbooks](../guides/recipes.md#give-hermes-your-teams-runbooks).
 
+## A Codraft export says blocks are cut off
+
+A `[warn] … blocks are cut off` line (or `X-Codraft-Cut-Off` on an API export) means
+part of those blocks is missing from the file. The export is still written. The usual
+causes, and their fixes:
+
+- **The block has a fixed height or box** smaller than its content. In the editor's Block
+  panel, choose **Fit the content** or turn on auto height.
+- **A reserved area takes the room.** Flowing blocks go around a reserved area, so one
+  that covers most of the page pushes them off it. Shrink or remove it in **Design**, or
+  **Undo** that step in the [design history](../stages/codraft.md#design-history-undo-a-restyle-010). Since Codraft 0.12.12 the warning names
+  the reserved area when the document has one, and the agent's `reserve_area` refuses a
+  rectangle that leaves no room.
+- **The page has no room**: a very small page size, wide margins or a very large font.
+  **Undo** the style change in the design history.
+
+To find them before exporting, and to fail a pipeline on them:
+
+<!-- snippet: skip -->
+```bash
+curl -s localhost:8060/api/docs/DOC_ID/layout-check    # {"ok": false, "cut_off": [...]}
+langstage-codraft export DOC_ID -o report.pdf --data-dir .codraft --strict   # exit 1, nothing written
+```
+
+See [Cut-off content](../stages/codraft.md#cut-off-content-091).
+
 ## Still stuck
 
 Re-run with `-v` for the full traceback, then
