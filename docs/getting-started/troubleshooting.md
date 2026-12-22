@@ -204,7 +204,9 @@ langstage-hermes tools --toolset memory    # lists memory_recall once the agent 
 
 If `memory notes` ends with `note: the agent won't recall these notes: …`, the rest of
 that line says why: the provider isn't set or isn't registered, the `memory` toolset
-is in `agent.disabled_toolsets`, or both memory layers are off. See
+is in `agent.disabled_toolsets`, or both memory layers are off. Since Hermes 0.5.25,
+`langstage-hermes doctor` and `verify` also fail on a provider name that isn't
+registered (a typo, or `Markdown` for `markdown`). See
 [Give Hermes your team's runbooks](../guides/recipes.md#give-hermes-your-teams-runbooks).
 
 ## A Codraft export says blocks are cut off
