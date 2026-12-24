@@ -115,7 +115,7 @@ agent follows a convention:
 | Feature | How to unlock it |
 |---|---|
 | **Plan** tab | The agent calls `write_todos` (the deepagents convention). |
-| **Rich inline content** | A tool returns the `display_inline` shape. |
+| **Rich inline content** | Add the bundled tool (`from langstage.tools import display_inline`), or have any tool return the `display_inline` shape: `display_type` (`html`, `image`, `plotly`, `dataframe`, `pdf`, `json`) and `data`. Needs langstage 0.14.7. |
 | **Canvas** tab | Attach `langstage.middleware.CanvasMiddleware`. |
 | **Agent self-delegation and agent-created schedules** | Add the host tools: `from langstage import LANGSTAGE_TOOLS`, then `tools=[*my_tools, *LANGSTAGE_TOOLS]`. |
 | **Human-in-the-loop review** | LangGraph `interrupt()`, or deepagents' `interrupt_on=...`. |

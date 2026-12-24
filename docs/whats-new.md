@@ -8,6 +8,23 @@ stage aren't listed; every package's full changelog is in its repository.
 
 ## December 2026
 
+### Week of December 21
+
+- **Web 0.14.7:** rich inline content now renders in the chat: the bundled
+  `display_inline` tool, or any tool that returns its shape.
+  [Bring your own agent](stages/web.md#bring-your-own-agent)
+- **langstage-core 1.0.79:** parallel approvals can be answered, each by the
+  `interrupt_id` on its frame, and a message sent during an approval is flagged
+  `message_dropped`. [Human in the loop](guides/human-in-the-loop.md#several-approvals-at-once)
+- **Hermes 0.5.26:** long sessions compress properly, `/compress` works,
+  `compression.enabled`, `model.max_tokens` and `model.context_length` take effect, and
+  nine settings that did nothing were removed. [Configuration](stages/hermes.md#configuration)
+- **VS Code sidecar 0.5.52:** `SqliteSaver` and `PostgresSaver` work for memory that
+  survives a reload. [Conversations and memory](stages/vscode.md#conversations-and-memory)
+- **Codraft 0.12.13:** a failed save keeps your text in the open block (press Done to
+  retry), and reloading or closing the tab with a block open asks first.
+  [What you get](stages/codraft.md#what-you-get)
+
 ### Week of December 14
 
 - **VS Code extension 0.6.8:** `langstage.agentSpec` takes `${workspaceFolder}`, `~`

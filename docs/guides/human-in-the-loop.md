@@ -102,6 +102,25 @@ tab, a retry) and a thread a restart forgot. Before langstage-core 1.0.74 the fi
 a blank turn and the second ran the agent with no prompt. The error is a
 `NothingToResumeError`, a subclass of `InvalidDecisionError`.
 
+### Several approvals at once
+
+When parallel branches each pause (a fan-out or supervisor graph whose sub-agents
+each have an approval-gated tool), the turn sends one `interrupt` frame per approval,
+and each frame carries its `interrupt_id` (langstage-core 1.0.79). Answer them by id:
+`resume={interrupt_id: {"decisions": [...]}, ...}`. Each answer is checked against its
+own request, and a map that names only some of them leaves the rest pending. An
+un-keyed answer can't say which approval it is for, so it is refused with an
+`InvalidDecisionError` that lists the pending ids. A paused task lists every approval
+in `task["interrupt"]["interrupts"]`, and `runner.resume(task_id, {interrupt_id:
+[decisions], ...})` takes the same map.
+
+### A message sent during a pending approval
+
+A plain message sent while the thread is paused doesn't reach the agent: the pending
+approval comes back instead. Since langstage-core 1.0.79 those `interrupt` frames and
+the closing `complete` carry `message_dropped: true`, so a surface can say "answer the
+approval first". Answer it, then send the message again.
+
 The task engine takes the same decisions: a delegated task that interrupts parks
 in `review_needed` until you call `await runner.resume(task_id, [{"type": "approve"}])`.
 See [Shared core](../core.md#delegate-work-to-a-background-task).
