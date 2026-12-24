@@ -231,7 +231,11 @@ change, **Restart the agent**, a window reload). The panel still restores its
 transcripts after a reload, and marks them so you know the agent may have
 forgotten. The sidecar reports the agent's checkpointer in its `ready` frame, and an
 agent with a durable one isn't marked. For memory that survives restarts, compile your
-graph with a persistent checkpointer (`SqliteSaver`, `PostgresSaver`, …).
+graph with a persistent checkpointer, for example
+`SqliteSaver(sqlite3.connect("memory.db"))` from `langgraph-checkpoint-sqlite`, or
+`PostgresSaver`. Sync savers like these need sidecar 0.5.52 or later; before that
+every turn failed. `AsyncSqliteSaver` doesn't fit a module-level graph, so use the sync
+one.
 
 ## Drive the sidecar from a terminal
 

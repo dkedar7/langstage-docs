@@ -371,6 +371,12 @@ provider. Other extras: `[daytona]`, `[modal]` and `[ssh]` terminal backends.
   file is reported as MALFORMED. Unknown keys in the hermes TOML files are listed in
   `toml.unknown_keys` and as `issues` with a `did_you_mean` hint, so
   `--show-config --json | jq -e '.toml.unknown_keys == []'` works as a CI config lint.
+- **Context and length.** `compression.enabled = false` turns automatic compression
+  off, `model.context_length` sets the window it compresses against (default
+  200,000), and `model.max_tokens` caps each reply. Before 0.5.26 these three did
+  nothing. Nine settings that never had an effect (the `[delegation]` keys,
+  `agent.api_max_retries` and others) were removed; setting one prints a
+  `has no effect` note.
 - **Legacy names.** `deepagent-hermes.toml`, `DEEPAGENT_HERMES_*` and the
   `deepagent-hermes` command still work and print a one-line deprecation `note:`
   (silence with `LANGSTAGE_SUPPRESS_LEGACY_NOTICE=1`).
