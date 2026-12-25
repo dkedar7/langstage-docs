@@ -30,6 +30,10 @@ two takes per sweep at most.
 
 ## Done
 
+- **Troubleshooting: an API key inside VS Code or JupyterLab**
+  (`docs/getting-started/troubleshooting.md`, "No API key"): the editor's environment,
+  not the terminal's, reaches the agent; start it from a shell with the key or call
+  `load_dotenv()` in the agent file (VS Code gh #208).
 - **Troubleshooting: a Codraft export says blocks are cut off**
   (`docs/getting-started/troubleshooting.md`): the three causes (a fixed box, a reserved
   area, a page with no room) and their fixes, `layout-check` and `export --strict` for CI;

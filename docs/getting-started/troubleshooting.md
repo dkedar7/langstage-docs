@@ -89,6 +89,19 @@ the same line without the hint. Keys are ordinary environment variables: LangSta
 doesn't store them, and `--show-config` doesn't print them. A wrong key, as opposed
 to a missing one, gives the provider's own `401` / authentication error.
 
+**In VS Code or JupyterLab**, the agent gets the environment the editor or the Jupyter
+server started with, not your terminal's. A key you `export` after the editor is open,
+or in another terminal, never reaches it, and LangStage doesn't read a `.env` for you.
+Either start the editor or `jupyter lab` from a shell that has the key (restart it after
+changing its environment), or load the key in the agent file itself:
+
+<!-- snippet: skip -->
+```python title="my_agent.py"
+from dotenv import load_dotenv  # pip install python-dotenv
+
+load_dotenv()  # reads the project's .env, wherever the agent is started from
+```
+
 The static `langstage check` (without `--live`) needs no key, so it passes either way.
 Add `--live` to prove a real turn works.
 
