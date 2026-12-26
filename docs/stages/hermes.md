@@ -232,7 +232,10 @@ but never hidden entries (`.git`, `.env*`, `.venv`), symlinks, `node_modules`,
 `__pycache__`, virtualenvs, `*.egg-info` or compiled Python files, and lists what it
 skipped. So pointing it at a messy working directory can't leak secrets into the
 agent's context. To ship support files (`references/`, `templates/`, `scripts/`),
-install the directory.
+install the directory. The agent sees them listed by `skill_view(name)` and reads one
+with `skill_view(name, file_path="references/template.md")`;
+`skill_manage(action="write_file", file_path=..., body=...)` writes one, never
+`SKILL.md` (0.5.27).
 
 A skill needs a `description` and a non-empty body. `validate`, `install` and
 `audit` reject one without, and the loader skips it with a warning rather than list

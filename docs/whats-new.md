@@ -10,6 +10,23 @@ stage aren't listed; every package's full changelog is in its repository.
 
 ### Week of December 21
 
+- **Web 0.14.9:** **Edit** is on each action in an approval, and **Approve with edits**
+  sends your edit; Approve never runs the original after an edit.
+  [How each surface presents a pause](guides/human-in-the-loop.md#how-each-surface-presents-a-pause)
+- **Terminal 0.6.71:** the approval card shows each argument in full (up to 1,000
+  characters, then **Show full arguments**), and `-c` on a paused session asks its
+  approval at once. [How each surface presents a pause](guides/human-in-the-loop.md#how-each-surface-presents-a-pause)
+- **Hermes 0.5.27:** the agent can read and write a skill's `references/`, `templates/`,
+  `scripts/` and `assets/` files. [Skills](stages/hermes.md#skills)
+- **JupyterLab 0.6.66:** `execute_cell` reports a dead kernel (often out of memory)
+  within seconds and says the variables were lost, instead of waiting out the timeout.
+  [Notebook tools](stages/jupyter.md#notebook-tools-and-open-tabs)
+- **VS Code sidecar 0.5.54, extension 0.6.11:** with a durable checkpointer, an
+  approval pending when the editor reloads stays answerable.
+  [Conversations and memory](stages/vscode.md#conversations-and-memory)
+- **Codraft 0.12.14:** a code listing, block quote or callout taller than a page
+  continues on the next page in PDF and HTML export, instead of losing its end.
+  [A Codraft export says blocks are cut off](getting-started/troubleshooting.md#a-codraft-export-says-blocks-are-cut-off)
 - **Web 0.14.7:** rich inline content now renders in the chat: the bundled
   `display_inline` tool, or any tool that returns its shape.
   [Bring your own agent](stages/web.md#bring-your-own-agent)

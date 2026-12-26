@@ -237,6 +237,10 @@ causes, and their fixes:
   rectangle that leaves no room.
 - **The page has no room**: a very small page size, wide margins or a very large font.
   **Undo** the style change in the design history.
+- **The block is taller than a page and can't split**: a chart, a picture or a table
+  row. It's already on auto height and no height is enough; split it into several
+  blocks. Since Codraft 0.12.14 a code listing, block quote or callout taller than a page
+  continues on the next page instead (before, its end was cut off).
 
 To find them before exporting, and to fail a pipeline on them:
 

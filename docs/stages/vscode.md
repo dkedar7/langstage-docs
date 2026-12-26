@@ -209,9 +209,11 @@ like any other reply.
 - An interrupt about several actions gets the same decision for each.
 - While the agent is paused, a plain message isn't sent (it couldn't reach the
   agent); the buttons are shown again instead.
-- The pending interrupt lives in the sidecar process. If it restarts before you
-  answer (a settings change, a window reload), the decision is refused with
-  `no interrupt pending`; start a new message.
+- If the sidecar restarts before you answer (a settings change, a window reload), a
+  durable checkpointer (`SqliteSaver`, `PostgresSaver`) still holds the pending
+  interrupt, so the approval stays answerable (sidecar 0.5.54, extension 0.6.11). With
+  an in-memory one it's gone: the decision is refused with `no interrupt pending`;
+  start a new message.
 
 See [Human-in-the-loop](../guides/human-in-the-loop.md) for the verbs and aliases.
 
