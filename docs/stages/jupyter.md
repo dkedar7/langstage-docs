@@ -119,12 +119,14 @@ The agent's file tools and its notebook tools must agree on one directory:
 The default agent can create, edit and run notebooks. When the agent writes to a
 notebook that is open in a tab (`create_notebook`, `insert_*_cell`, `modify_cell`,
 `delete_cell`, `execute_cell`), the tab **reloads** from disk, so your next save
-doesn't overwrite the agent's cells. If the tab has unsaved edits of yours, it isn't
+doesn't overwrite the agent's cells, and the cell you were on stays active (0.6.66). If the tab has unsaved edits of yours, it isn't
 reloaded (that would discard them); the sidebar says so and points you to
 **File > Reload Notebook from Disk**.
 
 `execute_cell` interrupts the kernel when a cell times out and keeps its partial
-output, and a cell that reads stdin (`input()`) fails at once instead of hanging.
+output, and a cell that reads stdin (`input()`) fails at once instead of hanging. If the
+kernel dies mid-cell (often out of memory), it says so within seconds, and that every
+variable is lost, instead of waiting out the timeout (0.6.66).
 
 The agent can also read what a cell already produced. Asked "why did this cell fail?"
 with the cursor in that cell, or "why did cell 4 fail?", it calls `read_cell_outputs`, which returns the cell's saved output and traceback without
