@@ -1,11 +1,11 @@
 {
   "_comment": "Package versions the docs were last verified against. The nightly drift job (.github/workflows/drift.yml) compares these with PyPI. After syncing the docs, run: python scripts/drift.py bump Entries under 'releases' are GitHub release tags (the VS Code extension ships as a .vsix there, not on PyPI); the drift job checks them too.",
   "packages": {
-    "langstage-core": "1.0.79",
-    "langstage": "0.14.9",
+    "langstage-core": "1.0.80",
+    "langstage": "0.14.10",
     "langstage-cli": "0.6.71",
-    "langstage-hermes": "0.5.27",
-    "langstage-jupyter": "0.6.66",
+    "langstage-hermes": "0.5.28",
+    "langstage-jupyter": "0.6.67",
     "langstage-vscode": "0.5.54",
     "langstage-codraft": "0.12.14"
   },
@@ -13,7 +13,7 @@
     "langstage-vscode-extension": {
       "repo": "dkedar7/langstage-vscode",
       "tag_prefix": "extension-v",
-      "version": "0.6.11"
+      "version": "0.6.12"
     }
   }
 }
