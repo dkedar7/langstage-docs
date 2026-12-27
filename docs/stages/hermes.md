@@ -237,6 +237,10 @@ with `skill_view(name, file_path="references/template.md")`;
 `skill_manage(action="write_file", file_path=..., body=...)` writes one, never
 `SKILL.md` (0.5.27).
 
+A skill the agent has loaded stays in its system prompt for the session, with the file's
+current text: a patch by the agent, the review or you shows on the next model call, and a
+deleted skill drops out (0.5.28).
+
 A skill needs a `description` and a non-empty body. `validate`, `install` and
 `audit` reject one without, and the loader skips it with a warning rather than list
 it to the model. Bundled skills can't be removed (hide one with

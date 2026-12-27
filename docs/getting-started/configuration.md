@@ -211,11 +211,11 @@ See [Reference agent](../stages/hermes.md#configuration).
 ## Legacy names still work
 
 !!! note "Coming from `deepagent-*` / `cowork-dash`"
-    The pre-rename vocabulary — `DEEPAGENT_*` env vars, `deepagents.toml`,
-    `~/.deepagents/config.toml` and `DEEPAGENTS_CONFIG_HOME` — still resolves as a
+    The pre-rename vocabulary — `DEEPAGENT_*` env vars, `deepagents.toml`
+    and `DEEPAGENTS_CONFIG_HOME` — still resolves as a
     deprecated fallback. The canonical `LANGSTAGE_*` name wins when both are set.
     Each legacy name prints one line on stderr per process, for example
     `note: DEEPAGENT_PORT is deprecated; use LANGSTAGE_PORT.` Set
-    `LANGSTAGE_SUPPRESS_LEGACY_NOTICE=1` to silence it. Moving off `~/.deepagents/`
-    also avoids a collision with LangChain's `dcode`, which now owns that
-    directory. See [Migrating](../migrating.md).
+    `LANGSTAGE_SUPPRESS_LEGACY_NOTICE=1` to silence it. The old global file,
+    `~/.deepagents/config.toml`, is not read since langstage-core 1.0.80: it is the live
+    config of LangChain's Deep Agents Code (`dcode`). See [Migrating](../migrating.md).

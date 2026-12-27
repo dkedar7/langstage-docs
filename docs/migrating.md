@@ -58,11 +58,13 @@ The canonical config vocabulary is now `LANGSTAGE_*`:
 | `~/.deepagents/config.toml` | `~/.langstage/config.toml` |
 | `DEEPAGENTS_CONFIG_HOME` | `LANGSTAGE_CONFIG_HOME` |
 
-The legacy names **still resolve** as a deprecated fallback. The canonical name
+The other legacy names **still resolve** as a deprecated fallback. The canonical name
 wins when both are set, and each legacy name prints one `note:` line on stderr per
-process (`LANGSTAGE_SUPPRESS_LEGACY_NOTICE=1` silences it). Moving the global config out of
-`~/.deepagents/` also avoids a collision with LangChain's `dcode`, which now owns
-that directory.
+process (`LANGSTAGE_SUPPRESS_LEGACY_NOTICE=1` silences it).
+
+`~/.deepagents/config.toml` is **not read** since langstage-core 1.0.80. It is the live
+config of LangChain's Deep Agents Code (`dcode`), so copy your LangStage settings out of
+it; don't move or rename the file if you use `dcode`.
 
 `langstage-hermes` keeps its existing home dir for safety: an existing
 `~/.deepagent-hermes` directory keeps being used if present, so no skills,

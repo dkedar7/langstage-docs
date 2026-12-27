@@ -123,6 +123,12 @@ doesn't overwrite the agent's cells, and the cell you were on stays active (0.6.
 reloaded (that would discard them); the sidebar says so and points you to
 **File > Reload Notebook from Disk**.
 
+To keep typing while the agent works and keep both sides, install
+[`jupyter-collaboration`](https://github.com/jupyterlab/jupyter-collaboration)
+(`pip install jupyter-collaboration`) and restart JupyterLab: the agent's edits then
+merge into the open notebook. It also makes JupyterLab save continuously and adds its
+own sharing controls, so it's optional.
+
 `execute_cell` interrupts the kernel when a cell times out and keeps its partial
 output, and a cell that reads stdin (`input()`) fails at once instead of hanging. If the
 kernel dies mid-cell (often out of memory), it says so within seconds, and that every

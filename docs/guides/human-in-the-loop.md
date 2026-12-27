@@ -102,6 +102,11 @@ tab, a retry) and a thread a restart forgot. Before langstage-core 1.0.74 the fi
 a blank turn and the second ran the agent with no prompt. The error is a
 `NothingToResumeError`, a subclass of `InvalidDecisionError`.
 
+An answer that arrives while the first is still being carried out gets the same error, so
+the approved step runs once (langstage-core 1.0.80). A second *message* on a busy thread
+waits for the running turn instead. This holds within one process: several workers that
+share a durable checkpointer need their own lock per thread.
+
 ### Several approvals at once
 
 When parallel branches each pause (a fan-out or supervisor graph whose sub-agents

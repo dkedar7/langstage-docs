@@ -10,6 +10,19 @@ stage aren't listed; every package's full changelog is in its repository.
 
 ### Week of December 21
 
+- **langstage-core 1.0.80:** one turn at a time per thread. A double-clicked Approve no
+  longer runs the approved step twice, and a second message waits for the first.
+  [Human in the loop](guides/human-in-the-loop.md#resuming-from-python)
+- **langstage-core 1.0.80:** `~/.deepagents/config.toml` is no longer read, because it is
+  Deep Agents Code's own config. Copy any LangStage settings in it to
+  `~/.langstage/config.toml`. [Migrating](migrating.md#config-vocabulary)
+- **Hermes 0.5.28:** a loaded skill stays current: after the agent, the review or you
+  change it, the next model call gets the new text. [Skills](stages/hermes.md#skills)
+- **JupyterLab 0.6.67:** how to keep typing in a notebook while the agent edits it: install
+  `jupyter-collaboration`. [Notebook tools](stages/jupyter.md#notebook-tools-and-open-tabs)
+- **Web 0.14.10, VS Code extension 0.6.12:** the card of a call you approved with edits
+  shows the arguments that ran, not the original ones.
+  [How each surface presents a pause](guides/human-in-the-loop.md#how-each-surface-presents-a-pause)
 - **Web 0.14.9:** **Edit** is on each action in an approval, and **Approve with edits**
   sends your edit; Approve never runs the original after an edit.
   [How each surface presents a pause](guides/human-in-the-loop.md#how-each-surface-presents-a-pause)
