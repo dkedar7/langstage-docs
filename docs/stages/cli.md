@@ -64,7 +64,7 @@ bad deploy and asks in the approval menu before it changes production config.
 | `-f`, `--file PATH` | Read the message from a file. |
 | `-q`, `--quiet` | Print only the reply (automatic when stdout is piped). |
 | `--interactive/--no-interactive` | Ask before approving an interrupt (default), or auto-approve. |
-| `-v`, `--verbose` | Show node names, and the full traceback when a load or a turn fails. |
+| `-v`, `--verbose` | Show node names, a line for each [progress update](../guides/recipes.md#show-progress-from-a-long-tool), and the full traceback when a load or a turn fails. |
 | `-c`, `--continue` | Resume the most recent session for this workspace. |
 | `--resume [ID]` | Resume a specific session; bare `--resume` lists them. |
 | `--list-sessions` | List resumable sessions and exit. |

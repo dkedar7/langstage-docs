@@ -204,6 +204,11 @@ was loaded, fixes that cell once you approve, and reruns the notebook.
   `[jupyter]` in `langstage.toml`, or `LANGSTAGE_SAVE_BEFORE_TURN=false`.
 - **Reasoning** from reasoning models shows in a collapsed **Thinking** block above
   the answer.
+- **Markdown replies** with tables, task lists, strikethrough and math (since 0.6.69).
+  `\( … \)`, `\[ … \]` and `$$ … $$` are typeset with JupyterLab's own MathJax; a single
+  `$` is left alone, so "$5 and $10" stays money. A web link opens a new browser tab.
+- **Progress** your agent reports shows under the typing dots while it works. See
+  [Show progress from a long tool](../guides/recipes.md#show-progress-from-a-long-tool).
 - **Human-in-the-loop.** A paused agent shows **Approve**, **Reject** and **Edit**
   buttons for the verbs the interrupt allows. See
   [Human-in-the-loop](../guides/human-in-the-loop.md).

@@ -128,8 +128,10 @@ The web app shows a section for each approval, in the chat and on the board, and
 answers together once every section has one (0.14.11). Its `POST /api/chat/interrupt` and
 `POST /api/tasks/{id}/resume` take `decisions` as `{interrupt_id: [decisions], ...}`. The
 terminal asks them one at a time, "Approval 1 of 2", and `--no-interactive` approves them
-all (0.6.72). The JupyterLab sidebar and the VS Code panel can't answer several at once
-yet; use one of the others for a graph that pauses in parallel.
+all (0.6.72). The JupyterLab sidebar (0.6.70) and the VS Code panel (extension 0.6.13
+with sidecar 0.5.55) show a card for each, and send the answers together after the last
+one. `@langstage` gives them all the same answer, with the verbs they all allow and never
+`edit`.
 
 ### A message sent during a pending approval
 
@@ -149,7 +151,7 @@ Over HTTP, an AG-UI client resumes with `RunAgentInput.resume` (ag-ui-langgraph
 
 | Surface | What you see | How you answer |
 |---|---|---|
-| **Web** (`langstage`) | An "Action Requires Approval" dialog listing each action, its description and arguments. | **Approve**, **Reject**, **Edit** (on each action, its arguments as JSON) and **Respond** (a text answer). Each control appears only if the interrupt allows that verb. With an edit open, the button reads **Approve with edits**: it sends your edit and approves the other actions; invalid JSON is reported under the box and nothing is sent. On the task board, a paused task sits in **review**; open it to see the request and answer it with the same controls. |
+| **Web** (`langstage`) | An "Action Requires Approval" dialog listing each action, its description and its arguments, one row each: text with its real line breaks, other values as JSON with their type. Characters you can't see (a tab, a zero-width space, a right-to-left override) are marked, and a long value says how much there is. | **Approve**, **Reject**, **Edit** (on each action, a box per argument, or **Edit as JSON** to add or remove one) and **Respond** (a text answer). Each control appears only if the interrupt allows that verb. With an edit open, the button reads **Approve with edits**: it sends your edit and approves the other actions; a value that isn't valid JSON is reported under its box and nothing is sent. On the task board, a paused task sits in **review**; open it to see the request and answer it with the same controls. |
 | **Terminal** (`langstage-cli`) | Each action with its description in full (a custom one; the default only repeats the arguments and is left out) and **every** argument as `name=value`, each in full up to 1,000 characters; a longer one ends with "… (N more characters)" and the menu offers **Show full arguments**. Control characters are escaped, so an argument can't forge prompt text. | An arrow-key menu: approve all, reject all, or type a custom decision as JSON. A plain `interrupt("What is your name?")` asks for a free-text answer and resumes with the text you typed: `94110`, `true` and `null` arrive as strings. A complete JSON object or array arrives as a dict or list. Invalid JSON asks again; **Exit** or Ctrl-C leaves the turn paused (exit `2`); the printed `-c` / `--resume` command asks the pending approval again at once. |
 | **JupyterLab** (`langstage-jupyter`) | The action inline in the chat sidebar. | **Approve**, **Reject** and **Edit** buttons, shown per `allowed_decisions`. |
 | **VS Code panel** (`langstage-vscode`) | An approval card with each action and its arguments. | **Approve**, **Reject** (optional reason), **Respond** (text), **Edit** (a JSON editor prefilled with the arguments). See [The LangStage panel](../stages/vscode.md#the-langstage-panel). |

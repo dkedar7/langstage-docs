@@ -94,11 +94,13 @@ yet? The status line offers **Try the demo**, the keyless `--demo=tools` agent.
 
 - **Streaming replies** in markdown, **tool-call cards** (name, arguments, result,
   status and duration), **reasoning** in a collapsed block, and a live **Tasks**
-  checklist for a `write_todos` plan.
+  checklist for a `write_todos` plan. [Progress](../guides/recipes.md#show-progress-from-a-long-tool)
+  your agent reports shows while it works.
 - **Approvals.** A human-in-the-loop interrupt renders as an inline card with each
   requested action and its arguments, and a button for each verb the interrupt
   allows: **Approve**, **Reject** (with an optional reason), **Respond** (with
-  text), and **Edit** (a JSON editor prefilled with the action's arguments). While a
+  text), and **Edit** (a JSON editor prefilled with the action's arguments). When
+  parallel branches each ask for one, every card takes its own answer. While a
   conversation waits on a decision, the message box won't send.
 - **Conversations.** The panel's header lists your conversations: new, switch,
   rename, delete. Each has its own session id, so agent memory is never shared
@@ -206,7 +208,8 @@ like any other reply.
 - Only the verbs in the interrupt's `allowed_decisions` get a button, and a command
   for any other verb is refused before it's sent. The sidecar checks every
   decision again with core's `normalize_decision`.
-- An interrupt about several actions gets the same decision for each.
+- An interrupt about several actions gets the same decision for each, and so do several
+  approvals pending at once. The panel answers each approval on its own.
 - While the agent is paused, a plain message isn't sent (it couldn't reach the
   agent); the buttons are shown again instead.
 - If the sidecar restarts before you answer (a settings change, a window reload), a
@@ -283,16 +286,20 @@ need this if you're writing another client.
 ```json
 {"type": "message",  "session_id": "s1", "content": "hello"}
 {"type": "decision", "session_id": "s1", "decisions": [{"type": "approve"}]}
+{"type": "decision", "session_id": "s1", "decisions": {"<interrupt_id>": [{"type": "approve"}], "<interrupt_id>": [{"type": "reject"}]}}
 {"type": "cancel",   "session_id": "s1"}
 {"type": "shutdown"}
 ```
+
+The second `decision` answers several approvals pending at once, each by the
+`interrupt_id` on its frame (sidecar 0.5.55, capability `decision_map`).
 
 **Events** (sidecar → client) are the core's event-wire frames (see the
 [frame reference](../reference/frames.md)) plus protocol frames:
 
 | Frame | When |
 |---|---|
-| `{"type": "ready", "version": …, "protocol": 1, "capabilities": […], "checkpointer": {"kind": …, "durable": …}}` | Once, at startup. The handshake: `version` is the sidecar's version, `protocol` changes only for a breaking protocol change, and `capabilities` lists what it serves (`message`, `decision`, `cancel`, `shutdown`, `checkpointer`). `checkpointer` names the saver the served agent uses (`kind` is its class name) and whether it survives a restart; it's absent if the agent couldn't be built. A startup failure is a single `error` frame with no `ready`, then exit `1`. |
+| `{"type": "ready", "version": …, "protocol": 1, "capabilities": […], "checkpointer": {"kind": …, "durable": …}}` | Once, at startup. The handshake: `version` is the sidecar's version, `protocol` changes only for a breaking protocol change, and `capabilities` lists what it serves (`message`, `decision`, `cancel`, `shutdown`, `checkpointer`, `decision_map`). `checkpointer` names the saver the served agent uses (`kind` is its class name) and whether it survives a restart; it's absent if the agent couldn't be built. A startup failure is a single `error` frame with no `ready`, then exit `1`. |
 | `{"type": "ack", "ref": "message"}` | A command was accepted (`"ref": "decision"` for a decision). |
 | `{"type": "cancelled", "session_id": …}` | A `cancel` stopped the turn. Neither `complete` nor `error`. |
 | `{"type": "turn_end", "session_id": …}` | Every `message` and `decision` ends with this, even a rejected one. |

@@ -24,6 +24,7 @@ must ignore a frame type or a key it doesn't know.
 | `{"type": "reasoning", "content", "node"}` | `{"status": "streaming", "reasoning", "node"}` | Chain-of-thought from a reasoning model, kept separate from the answer. |
 | `{"type": "tool_start", "id", "name", "args", "node"}` | `{"status": "streaming", "tool_calls": [{"name", "args", "id"}]}` | A tool call. |
 | `{"type": "tool_end", "id", "name", "result", "status", "error_message", "duration_ms"}` | `{"status": "streaming", "tool_result", "id", "name", "tool_status", "duration_ms"}` | A tool result, capped at `max_result_len`. |
+| `{"type": "progress", "name", "data", "text", "node"}` | `{"status": "streaming", "progress", "name", "text", "node"}` | An update the agent sent about its own work, with LangGraph's `get_stream_writer()` (`name` is `"custom"`) or `dispatch_custom_event(name, data)` (langstage-core 1.0.82). `data` (chunk wire: `progress`) is what it sent; `text` is one line to show. It isn't part of the reply. |
 | `{"type": "extraction", "tool_name", "extracted_type", "data"}` | `{"status": "streaming", "extraction": {"tool_name", "extracted_type", "data"}}` | Structured data an extractor pulled out of a successful tool result. |
 | `{"type": "interrupt", "action_requests", "review_configs", "allowed_decisions"}` | `{"status": "interrupt", "interrupt": {…same keys}}` | A human-in-the-loop pause. |
 | `{"type": "complete", "outcome"}` | `{"status": "complete", "outcome"}` | The turn ended. |
@@ -32,7 +33,7 @@ must ignore a frame type or a key it doesn't know.
 ### The rules that matter
 
 - **A chunk carries exactly one payload key.** A `streaming` chunk has one of
-  `chunk`, `reasoning`, `tool_calls`, `tool_result` or `extraction`. Branch on the
+  `chunk`, `reasoning`, `tool_calls`, `tool_result`, `extraction` or `progress`. Branch on the
   key, and don't assume `chunk` is present.
 - **`message_id` marks message boundaries** *(additive)*. It names the `AIMessage`
   a text delta belongs to. When it changes between two text frames, a new message
