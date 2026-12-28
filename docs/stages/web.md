@@ -87,6 +87,8 @@ charts a year of data and writes its report on the Canvas.
 
 - **Streaming chat** with inline tool calls (arguments, results, duration, status).
 - **Reasoning** from reasoning models, in a collapsed **Thinking** block above the answer.
+- **Progress** your agent reports, while it works. See
+  [Show progress from a long tool](../guides/recipes.md#show-progress-from-a-long-tool).
 - **Starter prompts**: one-click suggestion chips on the empty screen.
 - **History**: reopen, continue or delete past conversations from any browser. See
   [History](#history).

@@ -359,6 +359,46 @@ calling that tool. Past the model limit, the turn ends with the message above
 conversation; the stages' checkpointer keeps that count. Leave out `tool_name` to
 count every tool.
 
+## Show progress from a long tool
+
+A tool that runs for a minute looks stuck. Have it say what it is doing with LangGraph's
+own `get_stream_writer()`, from a tool or a node. This agent is keyless, so you can try it:
+
+<!-- snippet: run file=progress_agent.py -->
+```python
+import time
+
+from langchain_core.messages import AIMessage
+from langgraph.config import get_stream_writer
+from langgraph.graph import START, MessagesState, StateGraph
+
+def check_packages(state: MessagesState):
+    report = get_stream_writer()
+    for i in range(1, 6):
+        report({"progress": f"checked {i}/5 packages"})
+        time.sleep(1)                                    # the slow part
+    return {"messages": [AIMessage("All 5 packages are up to date.")]}
+
+builder = StateGraph(MessagesState)
+builder.add_node("check", check_packages)
+builder.add_edge(START, "check")
+graph = builder.compile()
+```
+
+<!-- snippet: run -->
+```bash
+langstage-cli -a progress_agent.py:graph "check my packages"
+```
+
+The terminal shows `checked 3/5 packages... 2s` on the spinner's line, the web app and VS
+Code show it where they say the agent is working, and JupyterLab under the typing dots.
+Each update replaces the one before, and none are saved. Piped output is the reply alone.
+
+Send a string, or a dict with a `progress`, `text`, `message` or `status` string; anything
+else shows as JSON. `dispatch_custom_event` from `langchain_core.callbacks` works too. In
+your own code, the updates are the [`progress` frame](../reference/frames.md). Hermes and
+Documents don't show them yet.
+
 ## Give Hermes your team's runbooks
 
 Put long-form notes (runbooks, conventions, project background) in Markdown files

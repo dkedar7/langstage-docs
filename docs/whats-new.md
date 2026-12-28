@@ -10,8 +10,18 @@ stage aren't listed; every package's full changelog is in its repository.
 
 ### Week of December 28
 
-- **Web 0.14.11, Terminal 0.6.72:** when parallel branches each wait on an approval, you
-  can answer every one of them, and the turn continues after the last.
+- **A long tool can say what it is doing.** What your agent reports with LangGraph's
+  `get_stream_writer()` shows while it works ("checked 12/30 packages").
+  Web 0.15.0, Terminal 0.6.73, JupyterLab 0.6.70, VS Code extension 0.6.13.
+  [Show progress from a long tool](guides/recipes.md#show-progress-from-a-long-tool)
+- **Web 0.15.0:** an approval shows a script or an email as text with real line breaks,
+  not escaped JSON, and **Edit** gives each argument its own box.
+  [How each surface presents a pause](guides/human-in-the-loop.md#how-each-surface-presents-a-pause)
+- **JupyterLab 0.6.69:** replies render tables, task lists and math.
+  [The chat sidebar](stages/jupyter.md)
+- **Web 0.14.11, Terminal 0.6.72, JupyterLab 0.6.70, VS Code extension 0.6.13:** when
+  parallel branches each wait on an approval, you can answer every one of them, and the
+  turn continues after the last.
   [Several approvals at once](guides/human-in-the-loop.md#several-approvals-at-once)
 - **JupyterLab 0.6.68:** several notebook calls in one message run one at a time, in
   order. Before, cells were lost and the notebook file could be corrupted.
