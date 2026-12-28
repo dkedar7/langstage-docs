@@ -107,6 +107,11 @@ the approved step runs once (langstage-core 1.0.80). A second *message* on a bus
 waits for the running turn instead. This holds within one process: several workers that
 share a durable checkpointer need their own lock per thread.
 
+If you stop reading a stream before it ends (a `break`, or an exception in the loop) and
+still hold a reference to it, as a notebook cell does, call `await frames.aclose()`.
+Otherwise the next message on that thread waits until the stream has sat unread for 5
+seconds, then stops it and goes ahead (langstage-core 1.0.81).
+
 ### Several approvals at once
 
 When parallel branches each pause (a fan-out or supervisor graph whose sub-agents
@@ -118,6 +123,13 @@ un-keyed answer can't say which approval it is for, so it is refused with an
 `InvalidDecisionError` that lists the pending ids. A paused task lists every approval
 in `task["interrupt"]["interrupts"]`, and `runner.resume(task_id, {interrupt_id:
 [decisions], ...})` takes the same map.
+
+The web app shows a section for each approval, in the chat and on the board, and sends the
+answers together once every section has one (0.14.11). Its `POST /api/chat/interrupt` and
+`POST /api/tasks/{id}/resume` take `decisions` as `{interrupt_id: [decisions], ...}`. The
+terminal asks them one at a time, "Approval 1 of 2", and `--no-interactive` approves them
+all (0.6.72). The JupyterLab sidebar and the VS Code panel can't answer several at once
+yet; use one of the others for a graph that pauses in parallel.
 
 ### A message sent during a pending approval
 

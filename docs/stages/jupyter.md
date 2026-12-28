@@ -129,6 +129,15 @@ To keep typing while the agent works and keep both sides, install
 merge into the open notebook. It also makes JupyterLab save continuously and adds its
 own sharing controls, so it's optional.
 
+A model often sends several notebook calls in one message. Calls on the same notebook run
+one at a time, in the order the model listed them, so "insert, then run the last cell" runs
+the new cell (0.6.68). Upgrade if you are on an older version: those calls overlapped, which
+lost cells and could leave the notebook file unreadable.
+
+`execute_cell` uses the notebook's running kernel. If it has none, it starts the one the
+notebook names, such as your project's environment, or `python3` when it names none
+(0.6.68). If that kernel isn't installed, the agent is told so and nothing runs.
+
 `execute_cell` interrupts the kernel when a cell times out and keeps its partial
 output, and a cell that reads stdin (`input()`) fails at once instead of hanging. If the
 kernel dies mid-cell (often out of memory), it says so within seconds, and that every
