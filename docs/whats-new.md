@@ -8,6 +8,22 @@ stage aren't listed; every package's full changelog is in its repository.
 
 ## December 2026
 
+### Week of December 28
+
+- **Web 0.14.11, Terminal 0.6.72:** when parallel branches each wait on an approval, you
+  can answer every one of them, and the turn continues after the last.
+  [Several approvals at once](guides/human-in-the-loop.md#several-approvals-at-once)
+- **JupyterLab 0.6.68:** several notebook calls in one message run one at a time, in
+  order. Before, cells were lost and the notebook file could be corrupted.
+  [Notebook tools](stages/jupyter.md#notebook-tools-and-open-tabs)
+- **JupyterLab 0.6.68:** `execute_cell` starts the kernel the notebook names, not always
+  `python3`. [Notebook tools](stages/jupyter.md#notebook-tools-and-open-tabs)
+- **Codraft 0.12.15:** a list item taller than a page continues on the next page, and a
+  page break in a code listing always falls between two lines.
+  [A Codraft export says blocks are cut off](getting-started/troubleshooting.md#a-codraft-export-says-blocks-are-cut-off)
+- **langstage-core 1.0.81:** a stream you stop reading no longer blocks its thread for
+  good. [Human in the loop](guides/human-in-the-loop.md#resuming-from-python)
+
 ### Week of December 21
 
 - **langstage-core 1.0.80:** one turn at a time per thread. A double-clicked Approve no
