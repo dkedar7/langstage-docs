@@ -1,3 +1,8 @@
+---
+title: Recipes for LangGraph agents
+description: "Short answers you can copy: OpenRouter models, MCP tools, approval before a tool runs, scheduled prompts, a reverse proxy, LangSmith tracing."
+---
+
 # Recipes
 
 Short answers to common tasks, each one you can copy. Each recipe links to the page

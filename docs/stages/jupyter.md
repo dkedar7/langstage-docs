@@ -1,3 +1,8 @@
+---
+title: Chat with a LangGraph agent in JupyterLab
+description: A JupyterLab chat sidebar that gives your own LangGraph agent access to your notebooks and files.
+---
+
 # JupyterLab — `langstage-jupyter`
 
 The JupyterLab stage: a chat sidebar that gives your LangGraph agent access to

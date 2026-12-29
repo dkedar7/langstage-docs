@@ -1,3 +1,8 @@
+---
+title: Configuration
+description: How LangStage picks its settings from langstage.toml, environment variables and flags, and how to see which value won.
+---
+
 # Configuration
 
 Every stage resolves its settings through one shared chain, so what you learn once

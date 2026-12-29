@@ -1,3 +1,8 @@
+---
+title: "Quickstart: chat with your LangGraph agent"
+description: Write a small LangGraph agent, open it in a browser, a terminal, JupyterLab or VS Code with one command, and check it before you chat.
+---
+
 # Quickstart
 
 ## 1. Write an agent

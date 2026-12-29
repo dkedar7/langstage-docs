@@ -1,3 +1,9 @@
+---
+title: "Example: agent that remembers your format"
+description: Tell the agent once how you like a weekly summary, and it uses that format in the next session. You can see and undo what it remembered.
+image: assets/gallery/weekly-summary.png
+---
+
 # Weekly summary that remembers
 
 <figure markdown="span">

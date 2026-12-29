@@ -1,3 +1,9 @@
+---
+title: "Example: agent that co-writes a board update"
+description: A LangGraph agent drafts a quarterly update from the numbers. Its changes arrive as suggestions that the authors accept. Code and data included.
+image: assets/gallery/board-update.png
+---
+
 # Board update with suggestions
 
 <figure markdown="span">

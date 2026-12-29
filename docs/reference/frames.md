@@ -1,3 +1,8 @@
+---
+title: AG-UI events and frames
+description: Every frame LangStage streams from a LangGraph agent over AG-UI, with its fields, for anyone building a client.
+---
+
 # AG-UI wire and frame reference
 
 Every LangStage surface streams a turn the same way. The shared core wraps your

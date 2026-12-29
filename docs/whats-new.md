@@ -1,3 +1,8 @@
+---
+title: What's new
+description: New features and changed defaults in every LangStage package, newest first.
+---
+
 # What's new
 
 The changes you'd notice, newest first. Bug fixes that don't change how you use a

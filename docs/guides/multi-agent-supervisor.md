@@ -1,3 +1,8 @@
+---
+title: Run a LangGraph multi-agent supervisor
+description: Build a LangGraph supervisor that routes work between agents, and chat with it on the web, in a terminal, in JupyterLab or in VS Code.
+---
+
 # Running a multi-agent supervisor in LangStage
 
 LangStage runs **any** compiled LangGraph graph. A single ReAct agent, a

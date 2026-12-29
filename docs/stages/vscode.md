@@ -1,3 +1,8 @@
+---
+title: Chat with a LangGraph agent in VS Code
+description: Use your own LangGraph agent in VS Code, Cursor, VSCodium or Windsurf, in its own panel or in Copilot chat.
+---
+
 # VS Code — `langstage-vscode`
 
 The VS Code stage: chat with your LangGraph agent inside your editor. The extension

@@ -1,3 +1,9 @@
+---
+title: "Example: data analyst agent with charts"
+description: A LangGraph agent loads a year of sales, explains what moved revenue, draws Plotly charts in the chat and writes up a report. Code and data included.
+image: assets/gallery/sales-analyst.png
+---
+
 # Sales analyst
 
 <figure markdown="span">

@@ -1,3 +1,9 @@
+---
+title: "Example: support agent that asks before a refund"
+description: A LangGraph agent works through support tickets in the background and stops for a person's approval before it refunds anyone. Code and data included.
+image: assets/gallery/support-triage.png
+---
+
 # Support triage with approvals
 
 <figure markdown="span">

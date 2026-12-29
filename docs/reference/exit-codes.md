@@ -1,3 +1,8 @@
+---
+title: Exit codes
+description: The four exit codes every LangStage command uses, and how a script tells a pause for approval from a failure.
+---
+
 # Exit codes
 
 Every LangStage command line uses the same four exit codes, so a script or CI step

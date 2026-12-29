@@ -1,5 +1,5 @@
 site_name: LangStage
-site_description: Every stage for your LangGraph agent — run any agent, including a multi-agent supervisor, on the web, the terminal, JupyterLab, and VS Code.
+site_description: Chat with your LangGraph agent on the web, in a terminal, in JupyterLab and in VS Code, with no front-end code.
 site_url: https://dkedar7.github.io/langstage-docs/
 repo_url: https://github.com/dkedar7/langstage-docs
 repo_name: dkedar7/langstage-docs
@@ -7,6 +7,7 @@ copyright: Built by Kedar Dabhadkar · MIT-licensed
 
 theme:
   name: material
+  custom_dir: overrides
   icon:
     logo: material/drama-masks
     repo: fontawesome/brands/github
@@ -100,3 +101,7 @@ nav:
       - Windows & console output: reference/windows.md
   - LangStage vs LangSmith: comparison.md
   - What changed / migrating: migrating.md
+
+extra:
+  # The picture a shared link shows (overrides/main.html).
+  share_image: https://dkedar.com/media/langstage/langstage-cube-poster.jpg

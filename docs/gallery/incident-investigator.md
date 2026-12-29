@@ -1,3 +1,9 @@
+---
+title: "Example: on-call agent in the terminal"
+description: A LangGraph agent reads logs, deploys and config to find why an API is failing, and asks before it changes production. Code and data included.
+image: assets/gallery/incident-investigator.png
+---
+
 # Incident investigator
 
 <figure markdown="span">

@@ -1,3 +1,8 @@
+---
+title: LangGraph agent examples you can run
+description: "Small LangGraph agents doing real work: support tickets, sales analysis, an incident, a notebook fix. Each has its code, its data and a recording."
+---
+
 # Gallery
 
 Real agents doing real work, on the stage that suits each job. Every example is a small

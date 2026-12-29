@@ -1,3 +1,8 @@
+---
+title: Web chat app for LangGraph agents
+description: "Chat with your LangGraph agent in the browser: streaming replies, a file browser, a task board, scheduled runs and a canvas for reports."
+---
+
 # Web — `langstage`
 
 The web stage: a chat workspace for your LangGraph agent with real-time streaming,

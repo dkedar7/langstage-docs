@@ -1,3 +1,8 @@
+---
+title: Migrating to LangStage
+description: What changed when the packages were renamed to LangStage and moved to the AG-UI protocol, what still works, and the steps to update.
+---
+
 # What changed / migrating
 
 Two changes landed in June and July 2026: the family was **renamed to
