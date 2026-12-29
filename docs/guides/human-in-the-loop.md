@@ -40,6 +40,7 @@ graph = builder.compile()
 To get the reason, or to limit the choices, put `allowed_decisions` in the payload. The
 answer is then the decision list described below:
 
+<!-- snippet: skip -->
 ```python
 answer = interrupt({"question": "Send the refund?", "allowed_decisions": ["approve", "reject"]})
 decision = answer["decisions"][0]      # {"type": "reject", "message": "Too much"}

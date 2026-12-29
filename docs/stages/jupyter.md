@@ -196,6 +196,7 @@ Agents run cells without asking unless you turn approval on, and the default age
 runs a cell right after writing it. To be asked, use your own agent and name the tools that
 should wait:
 
+<!-- snippet: skip -->
 ```python
 agent = create_deep_agent(
     ...,
