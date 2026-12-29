@@ -190,6 +190,25 @@ For a complete agent built this way, see the Gallery's
 [notebook fix](../gallery/notebook-fix.md): it traces a failing cell to how the data
 was loaded, fixes that cell once you approve, and reruns the notebook.
 
+### Ask before running a cell
+
+Agents run cells without asking unless you turn approval on, and the default agent always
+runs a cell right after writing it. To be asked, use your own agent and name the tools that
+should wait:
+
+<!-- snippet: skip -->
+```python
+agent = create_deep_agent(
+    ...,
+    tools=[*NOTEBOOK_TOOLS],
+    interrupt_on={"execute_cell": True, "delete_cell": True},
+)
+```
+
+The approval card shows the code of the cell it would run or delete (since 0.6.72). If the
+cell changes before you press **Approve**, nothing runs: the sidebar shows the new code and
+asks again.
+
 ## In the sidebar
 
 Open a tool call in the sidebar to see its arguments and what it returned: a cell's
@@ -214,7 +233,8 @@ it (since 0.6.71).
 - **Progress** your agent reports shows under the typing dots while it works. See
   [Show progress from a long tool](../guides/recipes.md#show-progress-from-a-long-tool).
 - **Human-in-the-loop.** A paused agent shows **Approve**, **Reject** and **Edit**
-  buttons for the verbs the interrupt allows. See
+  buttons for the verbs the interrupt allows. Agents don't pause on their own: see
+  [Ask before running a cell](#ask-before-running-a-cell) and
   [Human-in-the-loop](../guides/human-in-the-loop.md).
 - **⟳ Reload** reloads your agent without restarting JupyterLab. **Clear** starts
   a new thread.

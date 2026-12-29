@@ -6,6 +6,56 @@ pauses and waits for a person. Every LangStage surface shows the pause, collects
 decision, and resumes the same thread with it. This page covers the shared
 vocabulary and how each surface presents it.
 
+## Ask from your own graph
+
+`interrupt(...)` returns the person's answer, and a plain question gets a plain answer.
+**Approve** is `True` and **Reject** is `False`, so LangGraph's usual `if interrupt(...):`
+works on every surface:
+
+<!-- snippet: run -->
+```python
+from langchain_core.messages import AIMessage
+from langgraph.graph import END, START, MessagesState, StateGraph
+from langgraph.types import interrupt
+
+def refund(state):
+    if interrupt({"question": "Send the refund?", "amount": "40 EUR"}):
+        return {"messages": [AIMessage("Refund sent.")]}
+    return {"messages": [AIMessage("Cancelled, nothing was sent.")]}
+
+builder = StateGraph(MessagesState)
+builder.add_node("refund", refund)
+builder.add_edge(START, "refund")
+builder.add_edge("refund", END)
+graph = builder.compile()
+```
+
+| The person chooses | `interrupt(...)` returns |
+|---|---|
+| **Approve** | `True` |
+| **Reject** | `False`; a typed reason isn't passed on |
+| **Respond** | the text they typed, as a string (`"94110"`, `"true"`). A complete JSON object or array arrives as a dict or list. |
+| **Edit** | the edited arguments |
+
+To get the reason, or to limit the choices, put `allowed_decisions` in the payload. The
+answer is then the decision list described below:
+
+<!-- snippet: skip -->
+```python
+answer = interrupt({"question": "Send the refund?", "allowed_decisions": ["approve", "reject"]})
+decision = answer["decisions"][0]      # {"type": "reject", "message": "Too much"}
+```
+
+!!! warning "Changed on December 29, 2026 (langstage-core 1.1.0)"
+    Before this, a plain `interrupt(...)` got `{"decisions": [{"type": "reject"}]}` from the
+    web app and the editors. That dict counts as true, so with `if interrupt(...):`
+    **Reject ran the action**. Upgrade if you use that pattern. If your graph reads
+    `interrupt(...)["decisions"]`, add `allowed_decisions` to the payload as above; until you do,
+    the turn ends in an error that says so, and the action doesn't run.
+
+To put an approval in front of a tool you didn't write, use `interrupt_on` instead:
+`create_deep_agent(..., interrupt_on={"execute_cell": True})`.
+
 ## Decision verbs
 
 LangStage uses one vocabulary, the `HumanInTheLoopMiddleware` verbs. The legacy
@@ -27,7 +77,7 @@ LangGraph `HumanInterrupt` spellings are accepted as aliases, in any case.
   `HumanInTheLoopMiddleware` request, core rewrites an alias (`accept`) to its
   canonical verb (`approve`) before resuming, because the middleware rejects the
   alias. Any other interrupt, such as your own `interrupt(...)` or a legacy
-  `HumanInterrupt`, gets the payload exactly as sent.
+  `HumanInterrupt`, gets a `resume=` payload you write yourself exactly as sent.
 - **One decision per action.** An interrupt can ask about several actions at once
   (`action_requests`). Send one decision per action, in order.
 
@@ -91,6 +141,11 @@ async def main():
 asyncio.run(main())
 ```
 
+If your own UI has Approve and Reject buttons, build the answer with
+`decisions_resume([{"type": "reject"}])` (from `langstage_core`) and pass that as `resume=`.
+It becomes `False` for a plain `interrupt(...)` and the decision list for an approval request,
+as in the LangStage surfaces.
+
 `build_agent` attaches an in-memory checkpointer when your graph has none, so the
 paused thread is still there for the resume. Keep the same `agent` object: a new
 in-memory checkpointer would not know the thread.
@@ -153,7 +208,7 @@ Over HTTP, an AG-UI client resumes with `RunAgentInput.resume` (ag-ui-langgraph
 |---|---|---|
 | **Web** (`langstage`) | An "Action Requires Approval" dialog listing each action, its description and its arguments, one row each: text with its real line breaks, other values as JSON with their type. Characters you can't see (a tab, a zero-width space, a right-to-left override) are marked, and a long value says how much there is. | **Approve**, **Reject**, **Edit** (on each action, a box per argument, or **Edit as JSON** to add or remove one) and **Respond** (a text answer). Each control appears only if the interrupt allows that verb. With an edit open, the button reads **Approve with edits**: it sends your edit and approves the other actions; a value that isn't valid JSON is reported under its box and nothing is sent. On the task board, a paused task sits in **review**; open it to see the request and answer it with the same controls. |
 | **Terminal** (`langstage-cli`) | Each action with its description in full (a custom one; the default only repeats the arguments and is left out) and **every** argument as `name=value`, each in full up to 1,000 characters; a longer one ends with "… (N more characters)" and the menu offers **Show full arguments**. Control characters are escaped, so an argument can't forge prompt text. | An arrow-key menu: approve all, reject all, or type a custom decision as JSON. A plain `interrupt("What is your name?")` asks for a free-text answer and resumes with the text you typed: `94110`, `true` and `null` arrive as strings. A complete JSON object or array arrives as a dict or list. Invalid JSON asks again; **Exit** or Ctrl-C leaves the turn paused (exit `2`); the printed `-c` / `--resume` command asks the pending approval again at once. |
-| **JupyterLab** (`langstage-jupyter`) | The action inline in the chat sidebar. | **Approve**, **Reject** and **Edit** buttons, shown per `allowed_decisions`. |
+| **JupyterLab** (`langstage-jupyter`) | The action inline in the chat sidebar. An approval for `execute_cell` or `delete_cell` shows the cell's code; if the cell changes before you approve, nothing runs and it asks again (0.6.72). | **Approve**, **Reject** and **Edit** buttons, shown per `allowed_decisions`. |
 | **VS Code panel** (`langstage-vscode`) | An approval card with each action and its arguments. | **Approve**, **Reject** (optional reason), **Respond** (text), **Edit** (a JSON editor prefilled with the arguments). A request about several actions gives each its own buttons, plus **Approve all** and **Reject all** (extension 0.6.14). See [The LangStage panel](../stages/vscode.md#the-langstage-panel). |
 | **VS Code `@langstage`** (Copilot chat) | Each action (name, description, arguments) in the chat response. | **Approve**, **Reject**, **Respond…**, **Edit…** buttons, or `@langstage /approve`, `/reject [reason]`, `/respond <text>`, `/edit <json>`. See [VS Code](../stages/vscode.md#answering-an-interrupt-in-langstage). |
 | **`langstage-agui -m`**, **`langstage chat`**, **`langstage-jupyter --ask`**, **`langstage-vscode-sidecar --message`** | The pending action on stderr. | These are one-shot runs, so they exit `2` ("paused"; see [Exit codes](../reference/exit-codes.md)). Resume from Python, a UI, or the sidecar's `--repl`. |

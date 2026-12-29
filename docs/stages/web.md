@@ -120,7 +120,7 @@ agent follows a convention:
 | **Rich inline content** | Add the bundled tool (`from langstage.tools import display_inline`), or have any tool return the `display_inline` shape: `display_type` (`html`, `image`, `plotly`, `dataframe`, `pdf`, `json`) and `data`. Needs langstage 0.14.7. |
 | **Canvas** tab | Attach `langstage.middleware.CanvasMiddleware`. |
 | **Agent self-delegation and agent-created schedules** | Add the host tools: `from langstage import LANGSTAGE_TOOLS`, then `tools=[*my_tools, *LANGSTAGE_TOOLS]`. |
-| **Human-in-the-loop review** | LangGraph `interrupt()`, or deepagents' `interrupt_on=...`. |
+| **Human-in-the-loop review** | LangGraph `interrupt()`, or deepagents' `interrupt_on=...`. [What `interrupt()` returns](../guides/human-in-the-loop.md#ask-from-your-own-graph) |
 
 **Checkpointer.** If your graph has none, LangStage attaches one, and at server
 start it is a durable SQLite saver at `<workspace>/.langstage/checkpoints.db`. So
