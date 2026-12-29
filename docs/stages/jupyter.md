@@ -192,6 +192,10 @@ was loaded, fixes that cell once you approve, and reruns the notebook.
 
 ## In the sidebar
 
+Open a tool call in the sidebar to see its arguments and what it returned: a cell's
+output, or the traceback the agent saw. A call that failed says **failed** without opening
+it (since 0.6.71).
+
 - **Context-aware.** Each message carries the focused notebook or file, the current
   directory, your selection, and the cell your cursor is in, with its type and
   whether its last run raised an error (since 0.6.61). So you can leave the cursor

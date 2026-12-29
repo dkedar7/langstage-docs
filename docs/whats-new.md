@@ -10,6 +10,15 @@ stage aren't listed; every package's full changelog is in its repository.
 
 ### Week of December 28
 
+- **Terminal 0.6.74:** Ctrl+C stops the running turn and keeps the conversation, instead
+  of quitting. At the prompt, press it twice to exit.
+  [Interactive commands](stages/cli.md#interactive-commands)
+- **JupyterLab 0.6.71:** open a tool call in the sidebar to see what the tool returned, or
+  the error it raised. [In the sidebar](stages/jupyter.md#in-the-sidebar)
+- **VS Code extension 0.6.14:** when one approval asks about several tool calls, approve
+  one and reject another. [Human in the loop](guides/human-in-the-loop.md#how-each-surface-presents-a-pause)
+- **Codraft 0.12.16:** exported PDFs have bookmarks from the headings and are tagged for
+  screen readers. [What you get](stages/codraft.md#what-you-get)
 - **A long tool can say what it is doing.** What your agent reports with LangGraph's
   `get_stream_writer()` shows while it works ("checked 12/30 packages").
   Web 0.15.0, Terminal 0.6.73, JupyterLab 0.6.70, VS Code extension 0.6.13.

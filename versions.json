@@ -3,17 +3,17 @@
   "packages": {
     "langstage-core": "1.0.83",
     "langstage": "0.15.0",
-    "langstage-cli": "0.6.73",
+    "langstage-cli": "0.6.74",
     "langstage-hermes": "0.5.29",
-    "langstage-jupyter": "0.6.70",
+    "langstage-jupyter": "0.6.71",
     "langstage-vscode": "0.5.55",
-    "langstage-codraft": "0.12.15"
+    "langstage-codraft": "0.12.16"
   },
   "releases": {
     "langstage-vscode-extension": {
       "repo": "dkedar7/langstage-vscode",
       "tag_prefix": "extension-v",
-      "version": "0.6.13"
+      "version": "0.6.14"
     }
   }
 }

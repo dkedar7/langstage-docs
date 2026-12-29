@@ -81,6 +81,9 @@ langstage-codraft install-browser
   own renderer. CI compares the editor page and the export pixel for pixel. Word (`.docx`),
   PowerPoint (`.pptx`, editable text boxes where the paginator placed them), and GIF/MP4 page
   slideshows are exported too.
+- **PDFs people can navigate (0.12.16).** An exported PDF has bookmarks from your headings and
+  is tagged for screen readers, in the document's language. Give a picture or chart a caption,
+  or a picture alt text, and that is its description.
 - **Sketch it, get an image.** Draw on an image block; the agent views the sketch and turns it into
   an image with its image tool.
 - **Video and GIF blocks**, with poster frames for print.

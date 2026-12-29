@@ -209,7 +209,7 @@ like any other reply.
   for any other verb is refused before it's sent. The sidecar checks every
   decision again with core's `normalize_decision`.
 - An interrupt about several actions gets the same decision for each, and so do several
-  approvals pending at once. The panel answers each approval on its own.
+  approvals pending at once. The panel answers each action and each approval on its own.
 - While the agent is paused, a plain message isn't sent (it couldn't reach the
   agent); the buttons are shown again instead.
 - If the sidecar restarts before you answer (a settings change, a window reload), a
