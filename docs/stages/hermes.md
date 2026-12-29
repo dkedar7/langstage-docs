@@ -75,6 +75,12 @@ the auxiliary (reflection) model when it differs from the main one.
 
 In `chat`: `/skills`, `/model <id>`, `/memory`, `/compress`, `/quit`.
 
+### Paste and multi-line messages
+
+A paste is one message with its line breaks, and a pasted line that starts with `/` is text,
+not a command (since 0.5.30). To type several lines yourself, start with `"""` and end with
+`"""`. Before 0.5.30, each pasted line went to the agent as its own request.
+
 ## Run it on any stage
 
 It's a `CompiledGraph`, so any surface can run it:

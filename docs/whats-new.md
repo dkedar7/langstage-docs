@@ -10,6 +10,15 @@ stage aren't listed; every package's full changelog is in its repository.
 
 ### Week of December 28
 
+- **Reject now stops an agent that uses `if interrupt(...):`.** Your own `interrupt()` returns
+  `True` for Approve and `False` for Reject on every surface. Before, Reject could run the
+  action. If your graph reads `interrupt(...)["decisions"]`, it needs a one-line change.
+  Web 0.16.0, Terminal 0.6.75, JupyterLab 0.6.72, VS Code sidecar 0.5.56, Hermes 0.5.30.
+  [Ask from your own graph](guides/human-in-the-loop.md#ask-from-your-own-graph)
+- **JupyterLab 0.6.72:** an approval to run a cell shows the cell's code, and asks again if
+  the cell changed. [Ask before running a cell](stages/jupyter.md#ask-before-running-a-cell)
+- **Hermes 0.5.30:** a paste in `chat` is one message, and a pasted `/` line is text, not a
+  command. [Chat](stages/hermes.md#paste-and-multi-line-messages)
 - **Terminal 0.6.74:** Ctrl+C stops the running turn and keeps the conversation, instead
   of quitting. At the prompt, press it twice to exit.
   [Interactive commands](stages/cli.md#interactive-commands)
