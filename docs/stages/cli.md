@@ -93,7 +93,14 @@ In the interactive loop:
 | `/reset` (`/restart`) | Reset the session (history and thread) |
 | `/quit` (`/q`, `/exit`) | Exit |
 
-**Tab** completes commands, and **Ctrl+C** exits.
+**Tab** completes commands.
+
+**Ctrl+C** stops the running turn and returns to the prompt with the conversation intact
+(since 0.6.74; before, it quit the CLI). Your message stays in the conversation, and a
+tool call that was cut short is recorded as cancelled. At the prompt, press it twice to
+exit. A plain (`def`) tool that is already running can't be interrupted: it finishes in
+the background and its result is ignored, so give a slow tool an `async def` if you want
+to be able to stop it.
 
 **Multi-line messages** (since 0.6.66). A pasted question with a traceback or a code
 snippet is sent as one message, with its line breaks and indentation, and no line in
