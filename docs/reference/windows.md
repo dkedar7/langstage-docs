@@ -1,3 +1,8 @@
+---
+title: LangStage on Windows
+description: "What to expect from LangStage in a Windows console: emoji and accented characters, and other small differences."
+---
+
 # Windows and console output
 
 LangStage runs on Windows, macOS and Linux. Windows consoles have a couple of

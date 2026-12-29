@@ -1,3 +1,8 @@
+---
+title: LangStage vs LangSmith
+description: LangStage runs the LangGraph agent you wrote on your own machine. LangSmith is LangChain's cloud platform. What each one does, and how to use both.
+---
+
 # LangStage vs LangSmith
 
 A common question when you have a LangGraph agent and want a place to *run* it:

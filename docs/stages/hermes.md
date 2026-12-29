@@ -1,3 +1,8 @@
+---
+title: Hermes Agent on LangGraph
+description: "An agent that saves what it learns as skills and keeps its own memory: Nous Research's Hermes Agent rebuilt on LangGraph and deepagents."
+---
+
 # Reference agent — `langstage-hermes`
 
 Not a surface but an **agent**: the family's reference implementation, a faithful

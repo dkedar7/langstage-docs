@@ -1,3 +1,8 @@
+---
+title: Troubleshooting
+description: "The LangStage errors people meet first, with the real message, what it means and the fix: agent not found, no API key, port in use and more."
+---
+
 # Troubleshooting
 
 The errors people hit first, what each one means, and the fix. Every LangStage

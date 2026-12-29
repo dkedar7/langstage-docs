@@ -1,3 +1,8 @@
+---
+title: "LangStage: a chat app for your LangGraph agent"
+description: Give your LangGraph agent a web app, a terminal, a JupyterLab sidebar and a VS Code panel, with no front-end code. Open source, and it runs on your own machine.
+---
+
 # LangStage
 
 **Every stage for your LangGraph agent.**

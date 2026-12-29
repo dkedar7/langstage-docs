@@ -1,3 +1,8 @@
+---
+title: Test a LangGraph agent in CI without an API key
+description: A GitHub Actions job that checks on every pull request that your LangGraph agent loads, finishes a turn and still stops for approval. No API key.
+---
+
 # Test your agent in CI
 
 A pull request can break an agent in ways a unit test of your tools won't catch: a

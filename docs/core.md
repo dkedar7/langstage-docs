@@ -1,3 +1,8 @@
+---
+title: "Shared core: langstage-core"
+description: "The Python package behind every LangStage stage: load a LangGraph agent, stream a turn, test one turn, or hand work to a background task."
+---
+
 # Shared core — `langstage-core`
 
 Every stage is thin because the hard parts live in one shared package,

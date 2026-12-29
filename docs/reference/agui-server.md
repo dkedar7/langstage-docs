@@ -1,3 +1,8 @@
+---
+title: Serve a LangGraph agent over AG-UI
+description: Serve any LangGraph agent over HTTP with langstage-agui, so CopilotKit or your own front end can talk to it.
+---
+
 # Serve over AG-UI — `langstage-agui`
 
 `langstage-agui` ships with `langstage-core`. It serves any LangGraph

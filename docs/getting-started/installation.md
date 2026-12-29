@@ -1,3 +1,8 @@
+---
+title: Install LangStage
+description: Install the LangStage web app, terminal, JupyterLab, VS Code or document package with pip, and check that it works without an API key.
+---
+
 # Installation
 
 Each LangStage stage is its own PyPI package, so install only the surfaces you

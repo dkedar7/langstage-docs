@@ -1,3 +1,9 @@
+---
+title: "Example: agent that fixes a Jupyter notebook"
+description: A LangGraph agent in JupyterLab traces a failed cell to how the data was loaded, proposes a fix, and waits for your approval. Code and data included.
+image: assets/gallery/notebook-fix.png
+---
+
 # Fix a failing notebook cell
 
 <figure markdown="span">

@@ -1,3 +1,8 @@
+---
+title: Human approval for LangGraph agents
+description: Make a LangGraph agent stop and ask with interrupt() or HumanInTheLoopMiddleware, and see how each LangStage app shows the question and resumes.
+---
+
 # Human-in-the-loop
 
 When your graph calls LangGraph's `interrupt(...)`, or uses LangChain's

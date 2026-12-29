@@ -1,3 +1,8 @@
+---
+title: Run a LangGraph agent in the terminal
+description: Chat with any LangGraph agent from the command line, with streaming, tool calls, approvals and sessions you can pick up later.
+---
+
 # Terminal — `langstage-cli`
 
 The terminal stage: a Claude Code-style CLI that runs *any* LangGraph

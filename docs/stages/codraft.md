@@ -1,3 +1,8 @@
+---
+title: Write documents with a LangGraph agent
+description: Write on real pages while your LangGraph agent drafts and styles. Its changes to your text are suggestions you approve. Export to PDF, PNG or HTML.
+---
+
 # Documents — `langstage-codraft`
 
 The document stage: write a document block by block on real pages while your LangGraph agent

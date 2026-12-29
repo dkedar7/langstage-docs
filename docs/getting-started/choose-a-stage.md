@@ -1,3 +1,8 @@
+---
+title: "Web, terminal, JupyterLab or VS Code: which to use"
+description: "Which LangStage app fits the job: a browser chat, a terminal, a JupyterLab sidebar, a VS Code panel or a document editor. One agent works in all of them."
+---
+
 # Which stage should I use?
 
 Pick the stage that fits the job in front of you. You aren't locked in: every stage

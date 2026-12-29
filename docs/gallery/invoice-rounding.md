@@ -1,3 +1,9 @@
+---
+title: "Example: agent that fixes a failing test in VS Code"
+description: A LangGraph agent in VS Code traces a failing test to how Python rounds half a cent, and waits for approval on each edit. Code and data included.
+image: assets/gallery/invoice-rounding.png
+---
+
 # Fix a failing test from the editor
 
 <figure markdown="span">
