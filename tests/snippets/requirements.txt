@@ -14,4 +14,4 @@ langchain
 langchain-anthropic
 # docs/guides/recipes.md, "Use tools from an MCP server"
 langchain-mcp-adapters
-mcp
+mcp<2
