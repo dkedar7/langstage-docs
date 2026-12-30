@@ -28,6 +28,8 @@ Hermes is an agent rather than a surface, so it also runs on any stage above:
   `langstage run -a langstage_core.demo.tools:graph`. It shows streaming, a tool call,
   reasoning and the Board in one screen, and needs no API key. Then follow the
   [Quickstart](quickstart.md) to put your own agent on it.
+- **Comparing with another chat UI?** See
+  [LangStage, Chainlit or Agent Chat UI?](../chat-ui-comparison.md)
 - **Need a human to approve some actions?** Every stage can do it, with the same
   decisions: approve, edit, reject or respond. See
   [Human-in-the-loop](../guides/human-in-the-loop.md).

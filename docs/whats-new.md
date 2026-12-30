@@ -15,6 +15,19 @@ stage aren't listed; every package's full changelog is in its repository.
 
 ### Week of December 28
 
+- **Reject holds however you send it.** `create_resume_input` and background tasks now give
+  a plain `interrupt()` `False` for a reject, and an answer that can't be read is refused
+  instead of counting as a yes. langstage-core 1.1.1.
+  [Resuming from Python](guides/human-in-the-loop.md#resuming-from-python)
+- **Charts and tables show in the web app for an agent with a plan and approvals.** They
+  could go missing with the default SQLite history. Upgrade langstage-core to 1.1.1.
+- **Hide a helper model's output.** A model call tagged `nostream` stays out of the reply.
+  langstage-core 1.1.1. [Recipe](guides/recipes.md#hide-a-helper-model-call-from-the-reply)
+- **JupyterLab 0.6.73:** the code on the approval card is the only code that can run.
+  [Ask before running a cell](stages/jupyter.md#ask-before-running-a-cell)
+- **Codraft 0.12.17:** importing a Word contract keeps its clause numbers (`4.1.1`, `(a)`),
+  and a table row taller than a page continues on the next one.
+  [Import a draft](stages/codraft.md#bring-in-a-document-you-already-have)
 - **Reject now stops an agent that uses `if interrupt(...):`.** Your own `interrupt()` returns
   `True` for Approve and `False` for Reject on every surface. Before, Reject could run the
   action. If your graph reads `interrupt(...)["decisions"]`, it needs a one-line change.

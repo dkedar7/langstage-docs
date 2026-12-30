@@ -212,7 +212,8 @@ agent = create_deep_agent(
 
 The approval card shows the code of the cell it would run or delete (since 0.6.72). If the
 cell changes before you press **Approve**, nothing runs: the sidebar shows the new code and
-asks again.
+asks again. The code on the card is the only code that can run (since 0.6.73). If the agent
+edits a cell and runs it in one message, that run is refused and it has to ask again.
 
 ## In the sidebar
 

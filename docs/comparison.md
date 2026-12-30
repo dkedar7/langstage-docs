@@ -8,7 +8,8 @@ description: LangStage runs the LangGraph agent you wrote on your own machine. L
 A common question when you have a LangGraph agent and want a place to *run* it:
 **do I reach for LangSmith, or something like LangStage?** They overlap less than
 the names suggest — and they compose well. This page is an honest map of where
-each fits.
+each fits. Choosing between chat UIs instead? See
+[LangStage, Chainlit or Agent Chat UI?](chat-ui-comparison.md)
 
 !!! abstract "TL;DR"
     - **LangStage** is a **self-hosted, MIT-licensed, code-first console** — a UI

@@ -251,6 +251,7 @@ langstage-codraft import notes.md --title "Field notes" --theme modern --split s
 |---|---|
 | Headings (`#`, Word's `Title` and `Heading 1–6`) | Heading blocks. A leading H1, a front-matter `title:` or Word's Title becomes the document title |
 | Paragraphs, lists, block quotes, code | Text blocks, one per paragraph (`--split section` keeps the prose between two headings together) |
+| Word's automatic numbers (`3.`, `4.1.1`, `(a)`) | The same numbers, counted as Word does. A label Markdown has no list for is written as text (since 0.12.17) |
 | Tables | Table blocks (cells as plain text) |
 | A picture on its own | An image block. Embedded pictures and local files are stored with the document; a remote picture stays a link |
 | `---` / `***`, `\newpage` / `\pagebreak` / `\clearpage`, Word page breaks | Divider and page-break blocks |

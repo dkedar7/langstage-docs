@@ -146,8 +146,10 @@ async def main():
 asyncio.run(main())
 ```
 
-If your own UI has Approve and Reject buttons, build the answer with
-`decisions_resume([{"type": "reject"}])` (from `langstage_core`) and pass that as `resume=`.
+`create_resume_input` suits a plain `interrupt(...)` too: the graph gets `True` or `False`
+(since langstage-core 1.1.1; before that, a reject sent this way counted as a yes).
+`decisions_resume([{"type": "reject"}])` builds the same answer without the `Command`. An
+answer core can't read, such as `deny`, is refused and the approval stays pending.
 It becomes `False` for a plain `interrupt(...)` and the decision list for an approval request,
 as in the LangStage surfaces.
 
