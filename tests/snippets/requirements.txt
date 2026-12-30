@@ -12,6 +12,3 @@ langstage-codraft
 langgraph-supervisor
 langchain
 langchain-anthropic
-# docs/guides/recipes.md, "Use tools from an MCP server"
-langchain-mcp-adapters
-mcp<2

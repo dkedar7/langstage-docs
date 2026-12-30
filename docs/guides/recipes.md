@@ -118,9 +118,10 @@ for how relative paths resolve.
 
 Load the server's tools with LangChain's MCP adapters and pass them to your agent like any
 other tools. Install them with version 1 of the MCP SDK, which this recipe uses:
-`pip install langchain-mcp-adapters "mcp<2"`.
+`pip install langchain-mcp-adapters "mcp<2"`. Codraft needs version 2, so this recipe
+doesn't work in the same environment as `langstage-codraft` yet.
 
-<!-- snippet: check -->
+<!-- snippet: skip -->
 ```python
 import asyncio
 import sys
@@ -144,7 +145,7 @@ graph = create_agent("anthropic:claude-sonnet-5", tools=tools)
 
 Here `orders_server.py` is a small server written with the MCP SDK:
 
-<!-- snippet: check file=orders_server.py -->
+<!-- snippet: skip -->
 ```python
 from mcp.server.fastmcp import FastMCP
 
