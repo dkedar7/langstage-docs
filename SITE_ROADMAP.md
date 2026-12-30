@@ -18,9 +18,10 @@ two takes per sweep at most.
    signed-in user their own folder (checked Dec 14: `LANGSTAGE_VIRTUAL_FS` gives each
    chat session an in-memory filesystem for the web app's built-in tools; it is per
    session, not per user). The MCP
-   recipe's blocks are `skip` (verified by hand on Dec 15); to test them in CI,
-   `langchain-mcp-adapters` and `mcp` would need to join
-   `tests/snippets/requirements.txt`: ask Kedar first.
+   recipe's blocks are `skip` (verified by hand on Dec 30). They can't join the
+   snippet tests yet: `langchain-mcp-adapters` needs `mcp<2` and `langstage-codraft` needs
+   `mcp>=2`. When the adapters support version 2, update the recipe, drop its Codraft note
+   and mark both blocks `check`.
 
 ## Dropped
 
