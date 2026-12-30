@@ -119,7 +119,7 @@ for how relative paths resolve.
 Load the server's tools with LangChain's MCP adapters (`pip install
 langchain-mcp-adapters`) and pass them to your agent like any other tools:
 
-<!-- snippet: skip -->
+<!-- snippet: check -->
 ```python
 import asyncio
 import sys
@@ -144,7 +144,7 @@ graph = create_agent("anthropic:claude-sonnet-5", tools=tools)
 Here `orders_server.py` is a small server written with the MCP SDK (`pip install
 mcp`):
 
-<!-- snippet: skip -->
+<!-- snippet: check file=orders_server.py -->
 ```python
 from mcp.server.fastmcp import FastMCP
 

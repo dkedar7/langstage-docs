@@ -17,10 +17,7 @@ two takes per sweep at most.
    on the web app was considered for batch 3 and left out: no option gives each
    signed-in user their own folder (checked Dec 14: `LANGSTAGE_VIRTUAL_FS` gives each
    chat session an in-memory filesystem for the web app's built-in tools; it is per
-   session, not per user). The MCP
-   recipe's blocks are `skip` (verified by hand on Dec 15); to test them in CI,
-   `langchain-mcp-adapters` and `mcp` would need to join
-   `tests/snippets/requirements.txt`: ask Kedar first.
+   session, not per user).
 
 ## Dropped
 
@@ -30,6 +27,9 @@ two takes per sweep at most.
 
 ## Done
 
+- **The MCP recipe is tested** (`docs/guides/recipes.md`): both blocks went from `skip` to
+  `check`, so a moved import fails CI. `langchain-mcp-adapters` and `mcp` joined the snippet
+  requirements.
 - **Troubleshooting: an API key inside VS Code or JupyterLab**
   (`docs/getting-started/troubleshooting.md`, "No API key"): the editor's environment,
   not the terminal's, reaches the agent; start it from a shell with the key or call
