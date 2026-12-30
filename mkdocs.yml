@@ -99,7 +99,9 @@ nav:
       - Serve over AG-UI: reference/agui-server.md
       - Exit codes: reference/exit-codes.md
       - Windows & console output: reference/windows.md
-  - LangStage vs LangSmith: comparison.md
+  - Compare:
+      - LangStage vs Chainlit and Agent Chat UI: chat-ui-comparison.md
+      - LangStage vs LangSmith: comparison.md
   - What changed / migrating: migrating.md
 
 extra:

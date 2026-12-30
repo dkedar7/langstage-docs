@@ -404,6 +404,18 @@ else shows as JSON. `dispatch_custom_event` from `langchain_core.callbacks` work
 your own code, the updates are the [`progress` frame](../reference/frames.md). Hermes and
 Documents don't show them yet.
 
+## Hide a helper model call from the reply
+
+If your graph uses a model to route, classify or write a query, that text would stream as
+part of the answer. Tag the call with LangGraph's `nostream`:
+
+<!-- snippet: skip -->
+```python
+router = model.with_config(tags=["nostream"])      # its output stays out of the reply
+```
+
+The web, terminal, JupyterLab and VS Code stages honor it with langstage-core 1.1.1 or later.
+
 ## Give Hermes your team's runbooks
 
 Put long-form notes (runbooks, conventions, project background) in Markdown files
