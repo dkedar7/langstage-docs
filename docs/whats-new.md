@@ -23,6 +23,9 @@ stage aren't listed; every package's full changelog is in its repository.
   could go missing with the default SQLite history. Upgrade langstage-core to 1.1.1.
 - **Hide a helper model's output.** A model call tagged `nostream` stays out of the reply.
   langstage-core 1.1.1. [Recipe](guides/recipes.md#hide-a-helper-model-call-from-the-reply)
+- **JupyterLab 0.6.74:** set `LANGSTAGE_ASK_BEFORE_RUN=true` and the default agent asks before
+  it runs or deletes a cell. No agent file needed.
+  [Ask before running a cell](stages/jupyter.md#ask-before-running-a-cell)
 - **JupyterLab 0.6.73:** the code on the approval card is the only code that can run.
   [Ask before running a cell](stages/jupyter.md#ask-before-running-a-cell)
 - **Codraft 0.12.17:** importing a Word contract keeps its clause numbers (`4.1.1`, `(a)`),

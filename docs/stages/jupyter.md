@@ -197,9 +197,17 @@ was loaded, fixes that cell once you approve, and reruns the notebook.
 
 ### Ask before running a cell
 
-Agents run cells without asking unless you turn approval on, and the default agent always
-runs a cell right after writing it. To be asked, use your own agent and name the tools that
-should wait:
+Agents run cells without asking unless you turn approval on. For the default agent, set
+`LANGSTAGE_ASK_BEFORE_RUN=true`, or put this in `langstage.toml` (since 0.6.74):
+
+<!-- snippet: skip -->
+```toml
+[jupyter]
+ask_before_run = true
+```
+
+It then waits before it runs or deletes a cell. In your own agent, name the tools that should
+wait:
 
 <!-- snippet: skip -->
 ```python
@@ -260,6 +268,7 @@ The same spec and config as every stage: `-a`, `LANGSTAGE_AGENT_SPEC`, or
 | `LANGSTAGE_JUPYTER_TOKEN` (`jupyter.token`) | Pin the launcher's token. | generated |
 | `LANGSTAGE_JUPYTER_SERVER_URL` | Server URL, for manual setups only. | set by the launcher |
 | `LANGSTAGE_JUPYTER_PORT_ATTEMPTS` | How many ports to scan. | `100` |
+| `LANGSTAGE_ASK_BEFORE_RUN` (`jupyter.ask_before_run`) | The default agent [asks before it runs or deletes a cell](#ask-before-running-a-cell). A value that isn't true or false counts as true. | `false` |
 | `LANGSTAGE_MODEL_TEMPERATURE` | The default agent's temperature. An unusable value is ignored with a note. | `0.0` |
 
 The launcher picks the token in this order: `--IdentityProvider.token` /
