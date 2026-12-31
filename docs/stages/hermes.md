@@ -114,16 +114,16 @@ from langstage_hermes import hermes_middleware
 
 
 @tool
-def lookup_order(order_id: str) -> str:
-    """Look up an order by id."""
-    return f"order {order_id}: shipped"
+def add_task(task: str) -> str:
+    """Add a task to my to-do list."""
+    return f"added: {task}"
 
 
 model = init_chat_model("anthropic:claude-sonnet-4-6")
 agent = create_agent(
     model,
-    tools=[lookup_order],
-    system_prompt="You are Acme's support agent.",
+    tools=[add_task],
+    system_prompt="You are my personal assistant.",
     middleware=[*hermes_middleware(aux_model=model)],
     checkpointer=InMemorySaver(),
 )
@@ -142,8 +142,46 @@ memory), `skills`, `memory`, `recorder` (every turn searchable with
 - **`aux_model`** runs the review subagent. Pass your own model to keep one provider
   and key.
 
+!!! warning "One agent, one person"
+    Everyone who talks to this agent shares its memory, recorded messages and skills, so
+    what it learns about one person can reach the next. For an agent that serves several
+    people, [give each one a home](#one-home-per-person).
+
 It works with `deepagents.create_deep_agent` too (leave out `todo`, which deep agents
 already have). For the whole Hermes agent, use `langstage_hermes.agent:graph` as above.
+
+### One home per person
+
+Hermes keeps everything in one folder, `HERMES_HOME`. To serve several people from one
+process, build one agent per person, each with its own home (since 0.5.31):
+
+<!-- snippet: check -->
+```python
+from functools import cache
+
+from langchain.agents import create_agent
+from langchain.chat_models import init_chat_model
+from langgraph.checkpoint.memory import InMemorySaver
+
+from langstage_hermes import HermesConfig, hermes_middleware
+
+model = init_chat_model("anthropic:claude-sonnet-4-6")
+
+
+@cache
+def agent_for(user_id: str):  # your own id for a signed-in person, not text they typed
+    config = HermesConfig.resolve(overrides={"hermes_home": f"homes/{user_id}"})
+    return create_agent(
+        model,
+        system_prompt="You are Acme's support agent.",
+        middleware=[*hermes_middleware(config, aux_model=model)],
+        checkpointer=InMemorySaver(),
+    )
+```
+
+A `session_id` separates conversations, not people. `cronjob` can't be used with a home set
+this way, because scheduled jobs live in the shared `HERMES_HOME`. Before 0.5.31 the
+`hermes_home` override was ignored, so upgrade before you rely on it.
 
 ## Look inside, offline
 

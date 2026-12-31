@@ -11,10 +11,9 @@ come from the "Adoption notes" issue in each repo. Work on this site itself is i
 
 ## Next
 
-1. **The README's first screen says why to pick LangStage** (`langstage`, then the other
-   repos). Lead with what it does that the alternatives don't: an approval that is still
-   there after a reload, and no front-end code. Install and the first agent come before the
-   family table; the rename note moves down.
+1. **The README's first screen says why to pick it**: `langstage` is done (0.17.0). Next, the
+   other repos: what it does that the alternatives don't, then install and a first agent,
+   with the family table and any rename note further down.
 2. **`--demo` shows the product, not an echo** (`langstage`, `-cli`, `-jupyter`). A keyless
    demo with a tool call, live progress and an approval. In Codraft, the demo's own buttons
    propose an edit you can accept.
