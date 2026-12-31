@@ -15,6 +15,19 @@ stage aren't listed; every package's full changelog is in its repository.
 
 ### Week of December 28
 
+- **Hermes 0.5.31:** one process can serve several people, each with their own memory,
+  messages and skills. If your agent already talks to more than one person, read this:
+  until now they shared one. [One home per person](stages/hermes.md#one-home-per-person)
+- **Web 0.17.0:** an approval from your own `interrupt({"question": ..., "amount": ...})` shows
+  the question and every value; it was a blank box.
+  [How each surface presents a pause](guides/human-in-the-loop.md#how-each-surface-presents-a-pause)
+- **Web 0.17.0:** a second `langstage run` in the same workspace exits with a message instead of
+  running the first one's tasks and schedules again. Give each server its own `--workspace`.
+  [Task board](stages/web.md)
+- **Agents that work in parallel no longer mix their words.** Two branches or subagents
+  answering at once came out as one scrambled message. Upgrade langstage-core to 1.1.2.
+- **Codraft 0.12.18:** Word and PowerPoint exports print `[Company Name]` and signature lines as
+  they are, without backslashes. [What you get](stages/codraft.md#what-you-get)
 - **Reject holds however you send it.** `create_resume_input` and background tasks now give
   a plain `interrupt()` `False` for a reject, and an answer that can't be read is refused
   instead of counting as a yes. langstage-core 1.1.1.

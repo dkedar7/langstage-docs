@@ -246,9 +246,11 @@ in-process worker pool built on the core [task engine](../core.md#delegate-work-
 - Every task runs the agent the server started with. `POST /api/tasks` rejects a
   non-null `agent_spec` with 422 rather than load another module over HTTP.
 
-!!! warning "Run one server process"
-    The task claim and the worker pool are scoped to one process. Multiple uvicorn
-    workers would run tasks twice.
+!!! warning "Run one server per workspace"
+    The board belongs to one process. A second `langstage run` in the same workspace exits
+    with a message (since 0.17.0; before, it ran the first one's tasks again). To run two,
+    give each its own `--workspace`. Don't add uvicorn workers either: they would run tasks
+    twice.
 
 ## Schedules
 
