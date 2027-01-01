@@ -186,6 +186,9 @@ answer=$(langstage-cli --demo "say hi") || echo "run failed" >&2
 echo "$answer"                        # (demo agent) You said: say hi
 
 cat prompt.txt | langstage-cli --demo # all of stdin is ONE message
+
+# Since 0.6.76: the piped text, a blank line, then your message
+cat prompt.txt | langstage-cli --demo -f - "Summarize this"
 ```
 
 - Piped stdin is sent as a single message, like `-f`. Lines starting with `/` are

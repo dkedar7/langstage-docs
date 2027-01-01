@@ -11,6 +11,25 @@ stage aren't listed; every package's full changelog is in its repository.
 <!-- Add an entry only for a new feature, command, tool, route or setting, or a changed
      default or behaviour users will notice. One or two lines, linking to the page. -->
 
+## January 2027
+
+### Week of January 1
+
+- **A complete example for your own app.** An agent drafts payment reminders and waits for your
+  answer on each one: one file, no API key.
+  [Put an agent in your own app](core.md#put-an-agent-in-your-own-app)
+- **Web 0.17.1 and VS Code:** an approval shows every value in the request. Names, ids and types
+  were left out, so you could be asked to approve "delete_customer" without seeing which
+  customer. The web has it now, VS Code from the next extension release.
+- **An edit has to say what changed.** On a plain `interrupt()`, an `edit` without new values is
+  refused, and the approval stays open. It used to run the original action. langstage-core 1.1.3.
+- **Hermes 0.5.32:** Ctrl+C in `chat` stops the turn for good. Until now your next message picked
+  it up again.
+- **Terminal 0.6.76:** `git diff | langstage-cli -f - "write a commit message"` sends the piped
+  text together with your message. [Scripting](stages/cli.md#scripting)
+- **Codraft 0.12.19:** Word exports number each list on its own, and PowerPoint exports print list
+  numbers.
+
 ## December 2026
 
 ### Week of December 28
