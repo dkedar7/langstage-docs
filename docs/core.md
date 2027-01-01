@@ -31,6 +31,21 @@ A bare `pip install langstage-core` covers the host and config layer only
 (`load_agent_spec`, `HostConfig`, the resume helpers). Streaming, one-shot turns,
 `langstage-agui` and the task engine all need `[agui]`.
 
+## Put an agent in your own app
+
+[`overdue_reminders.py`](https://github.com/dkedar7/langstage-core/blob/main/examples/overdue_reminders.py)
+is a whole host in one file. The agent finds overdue invoices, drafts a reminder for each, and
+sends nothing until you have approved, rejected or rewritten it. It needs no API key:
+
+<!-- snippet: check -->
+```bash
+curl -O https://raw.githubusercontent.com/dkedar7/langstage-core/main/examples/overdue_reminders.py
+python overdue_reminders.py
+```
+
+The part to copy is its `main()`: one loop over `iter_event_frames` that prints progress and
+text, collects the approval, and sends the answers back with `decisions_resume`.
+
 ## What it provides
 
 - **The host layer.** `load_agent_spec()` loads the `module:attr` /
